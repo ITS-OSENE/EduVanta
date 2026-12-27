@@ -1,69 +1,232 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { courseCatalog, featuredCourses } from "./courses/data";
+import SiteFooter from "./site-footer";
+import SiteHeader from "./site-header";
+
+const courseCount = courseCatalog.length;
+const areaCount = new Set(courseCatalog.map((course) => course.facultyLabel)).size;
+
+export const metadata: Metadata = {
+  title: "EduVanta | University learning, made clearer",
+  description:
+    "Explore university courses, get help with challenging topics, and build confidence with AI-powered practice on EduVanta.",
+};
+
+function ArrowIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="arrow-icon">
+      <path
+        d="M4.167 10h11.666m0 0L10 4.167M15.833 10 10 15.833"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function Home() {
+  const heroCourse = featuredCourses[0];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="home-page">
+      <SiteHeader activePage="home" />
+
+      <main id="top">
+        <section className="home-hero section-wrap" aria-labelledby="home-title">
+          <div className="home-hero-copy">
+            <p className="eyebrow">
+              <span className="eyebrow-dot" /> A STUDY SPACE FOR UNIVERSITY STUDENTS
+            </p>
+            <h1 id="home-title">
+              Big ideas.
+              <br />
+              <span>Clearer steps.</span>
+            </h1>
+            <p className="home-hero-description">
+              Explore university subjects, get help when a topic feels tricky,
+              and make every study session count.
+            </p>
+            <div className="home-hero-actions">
+              <Link className="home-button home-button-primary" href="/courses">
+                Explore courses <ArrowIcon />
+              </Link>
+              <Link className="home-text-link" href="/practice">
+                Try a practice quiz <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+            <p className="home-hero-footnote">
+              Start anywhere. Learn at your own pace.
+            </p>
+          </div>
+
+          <div className="home-hero-art" aria-label={`Explore ${heroCourse.title} and more`}>
+            <div className="home-hero-photo">
+              <Image
+                alt=""
+                className="home-hero-image"
+                fill
+                priority
+                sizes="(max-width: 680px) 100vw, 48vw"
+                src={heroCourse.image}
+              />
+              <div className="home-hero-photo-shade" />
+              <div className="home-hero-photo-copy">
+                <span>YOUR NEXT BIG IDEA</span>
+                <strong>Start with a subject that sparks your curiosity.</strong>
+              </div>
+            </div>
+            <div className="home-hero-note">
+              <span className="home-hero-note-mark" aria-hidden="true">✦</span>
+              <span>
+                <strong>Made for real study</strong>
+                <small>Courses, AI help, and practice</small>
+              </span>
+            </div>
+            <div className="home-hero-count">
+              <strong>{courseCount}</strong>
+              <span>university courses<br />to explore</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="home-proof-strip section-wrap" aria-label="EduVanta at a glance">
+          <div className="home-proof-item">
+            <strong>{courseCount}</strong>
+            <span>university courses</span>
+          </div>
+          <div className="home-proof-item">
+            <strong>{areaCount}</strong>
+            <span>academic fields</span>
+          </div>
+          <div className="home-proof-item">
+            <strong>One</strong>
+            <span>step at a time</span>
+          </div>
+        </section>
+
+        <section className="home-courses section-wrap" id="courses" aria-labelledby="courses-title">
+          <div className="home-section-heading">
+            <div>
+              <p className="eyebrow">FIND YOUR FOCUS</p>
+              <h2 id="courses-title">What do you want to <span>understand?</span></h2>
+            </div>
+            <p>
+              Browse university subjects across science, health, business,
+              humanities, and more.
+            </p>
+          </div>
+          <div className="home-course-grid">
+            {featuredCourses.map((course) => (
+              <Link
+                aria-label={`Explore ${course.title} and other courses`}
+                className="home-course-card"
+                href="/courses"
+                key={course.id}
+              >
+                <div className="home-course-image">
+                  <Image
+                    alt=""
+                    className="home-course-photo"
+                    fill
+                    sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw"
+                    src={course.image}
+                  />
+                  <span className="home-course-area">{course.facultyLabel}</span>
+                </div>
+                <div className="home-course-content">
+                  <span>{course.discipline}</span>
+                  <h3>{course.title}</h3>
+                  <span className="home-course-link">
+                    Explore courses <ArrowIcon />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <Link className="home-all-courses" href="/courses">
+            Browse all {courseCount} courses <ArrowIcon />
+          </Link>
+        </section>
+
+        <section className="home-practice-section" id="practice" aria-labelledby="practice-title">
+          <div className="home-practice-inner section-wrap">
+            <div className="home-practice-copy">
+              <p className="eyebrow">PRACTICE THAT STICKS</p>
+              <h2 id="practice-title">
+                Turn what you study into what you <span>know.</span>
+              </h2>
+              <p>
+                Create an AI-generated quiz or timed test for any course.
+                Answer at your own pace, then review explanations that help
+                make each idea clearer.
+              </p>
+              <Link className="home-button home-button-light" href="/practice">
+                Build a practice session <ArrowIcon />
+              </Link>
+              <small>Choose 5 or 10 questions across all {courseCount} courses.</small>
+            </div>
+            <div className="home-quiz-preview" aria-hidden="true">
+              <div className="home-quiz-preview-top">
+                <span>BIOLOGY · PRACTICE QUIZ</span>
+                <span>01 / 05</span>
+              </div>
+              <h3>Which structure is responsible for producing most of a cell’s ATP?</h3>
+              <div className="home-quiz-option">A <span>Ribosome</span></div>
+              <div className="home-quiz-option is-selected">B <span>Mitochondrion</span><b>✓</b></div>
+              <div className="home-quiz-option">C <span>Golgi apparatus</span></div>
+              <div className="home-quiz-progress"><span /></div>
+              <div className="home-quiz-preview-bottom">
+                <span>Keep going — you’re learning.</span>
+                <span>→</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="home-membership-section section-wrap" aria-labelledby="membership-title">
+          <div className="home-membership-card">
+            <div className="home-membership-copy">
+              <p className="eyebrow">A LITTLE MORE ROOM TO GROW</p>
+              <h2 id="membership-title">Make more of your study time.</h2>
+              <p>
+                EduVanta Premium brings extra learning tools together in one
+                monthly membership for students ready to go further.
+              </p>
+            </div>
+            <ul className="home-membership-list">
+              <li><span aria-hidden="true">✓</span> Advanced university courses</li>
+              <li><span aria-hidden="true">✓</span> More AI study support</li>
+              <li><span aria-hidden="true">✓</span> Unlimited quizzes and practice tests</li>
+            </ul>
+            <Link className="home-button home-button-primary" href="/membership">
+              Explore membership <ArrowIcon />
+            </Link>
+          </div>
+        </section>
+
+        <section className="home-about section-wrap" id="about-us" aria-labelledby="about-title">
+          <div>
+            <p className="eyebrow">ABOUT EDUVANTA</p>
+            <h2 id="about-title">Every learner has a next step.</h2>
+          </div>
+          <div className="home-about-details">
+            <p>
+              EduVanta is a welcoming place to explore university subjects,
+              untangle challenging ideas, and keep building confidence—one
+              question at a time.
+            </p>
+            <Link className="home-about-link" href="/about">
+              Get to know us <ArrowIcon />
+            </Link>
+          </div>
+        </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

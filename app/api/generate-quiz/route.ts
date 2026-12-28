@@ -59,15 +59,15 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  if (mode !== "quiz" && mode !== "test") {
+  if (mode !== "quiz" && mode !== "test" && mode !== "exam") {
     return Response.json(
       { error: "Choose quiz or test mode." },
       { status: 400 },
     );
   }
-  if (questionCount !== 5 && questionCount !== 10) {
+  if (typeof questionCount !== "number" || !Number.isInteger(questionCount) || questionCount < 1 || questionCount > 10) {
     return Response.json(
-      { error: "Choose either 5 or 10 questions." },
+      { error: "Each generation batch must contain between 1 and 10 questions." },
       { status: 400 },
     );
   }

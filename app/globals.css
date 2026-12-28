@@ -2773,7 +2773,7 @@ a {
 
 .practice-mode-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -2939,6 +2939,23 @@ a {
 .practice-loading-overlay > span:last-child {
   color: var(--muted);
   font-size: 10px;
+}
+
+.practice-generation-track {
+  overflow: hidden;
+  width: min(320px, 72%);
+  height: 7px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: #eee7dd;
+}
+
+.practice-generation-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--purple);
+  transition: width 180ms ease;
 }
 
 .practice-spinner {
@@ -4113,6 +4130,9 @@ a {
 
 @media (max-width: 900px) {
   .practice-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .practice-mode-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

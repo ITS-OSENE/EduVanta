@@ -174,11 +174,11 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
               <article className={`course-card catalog-course-card journal-course-card journal-course-card-${index % 6}`} key={course.id}>
                 <div className={`course-art journal-course-art ${course.className}`}>
                   <Image
-                    alt=""
+                    alt={`${course.title} course image`}
                     className="course-image journal-course-image"
                     height={480}
                     sizes="(max-width: 680px) 100vw, (max-width: 1050px) 50vw, 33vw"
-                    src={`/api/course-art/${encodeURIComponent(course.id)}`}
+                    src={course.image}
                     unoptimized
                     width={720}
                   />

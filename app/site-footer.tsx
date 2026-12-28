@@ -73,7 +73,7 @@ export default function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <span className="footer-copyright">
-          © {new Date().getFullYear()} EduVanta. All rights reserved.
+          © 2026 EduVanta. All rights reserved.
         </span>
         <span>Learn. Grow. Excel.</span>
       </div>

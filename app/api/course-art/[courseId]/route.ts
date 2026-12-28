@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { courseCatalog } from "@/app/courses/data";
 
-export const dynamic = "force-dynamic";
 
 const palettes = [
   ["#641E32", "#C5A15A", "#F5EFE3"],

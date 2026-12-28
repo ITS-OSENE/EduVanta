@@ -6441,3 +6441,48 @@ h1, h2, h3 {
 .journal-catalogue .catalog-toolbar { display:grid; gap:12px; } .journal-catalogue .course-search-area { width:100%; } .journal-catalogue .subject-filters { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; } .journal-catalogue .subject-filter { flex:0 0 auto; } .journal-catalogue .course-grid { grid-template-columns:1fr; } .journal-catalogue .catalog-course-card .course-art { height:180px; }
 .journal-endnote { flex-direction:column; gap:10px; font-size:7px; } .journal-closing p { font-size:21px; }
 }
+/* Course cards — large editorial collection */
+.journal-course-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; row-gap:30px; align-items:stretch; }
+.journal-course-card { display:flex; min-width:0; flex-direction:column; overflow:hidden; border:1px solid #dfd2bf; border-top:3px solid #641e32; border-radius:0; background:#fbf7ef; box-shadow:0 3px 0 #e8dece; transition:transform 220ms ease,box-shadow 220ms ease,border-color 220ms ease; }
+.journal-course-card:hover { border-color:#c5a15a; box-shadow:0 18px 34px #30202718; transform:translateY(-5px); }
+.journal-course-art { height:235px !important; min-height:235px; display:block; isolation:isolate; background:#ddd0be !important; }
+.journal-course-art:before,.journal-course-art:after { display:none !important; }
+.journal-course-image { position:absolute !important; inset:0; z-index:0 !important; width:100% !important; height:100% !important; max-width:none; border:0 !important; border-radius:0 !important; box-shadow:none !important; object-fit:cover; filter:saturate(.78) contrast(.96); transition:transform 500ms cubic-bezier(.2,.7,.2,1),filter 300ms ease; }
+.journal-course-card:hover .journal-course-image { transform:scale(1.055); filter:saturate(.95) contrast(1); }
+.journal-course-image-shade { position:absolute; z-index:1; inset:0; background:linear-gradient(180deg,#21131b35 0%,transparent 36%,#21131bc9 100%); pointer-events:none; }
+.journal-course-number { position:absolute; z-index:2; top:17px; left:18px; color:#fff8ec; font-family:'Playfair Display',Georgia,serif; font-size:29px; font-style:italic; line-height:1; text-shadow:0 2px 8px #21131b55; }
+.journal-course-level { position:absolute; z-index:2; top:18px; right:17px; padding:7px 10px; border:1px solid #fff9; background:#2b20245c; color:#fff8ec; font-size:7px; font-weight:800; letter-spacing:.14em; backdrop-filter:blur(8px); }
+.journal-course-image-caption { position:absolute; z-index:2; right:19px; bottom:17px; left:19px; overflow:hidden; color:#f7eddd; font-size:8px; font-weight:800; letter-spacing:.16em; text-overflow:ellipsis; text-transform:uppercase; white-space:nowrap; }
+.journal-course-details { display:flex; flex:1; flex-direction:column; min-height:225px; padding:21px 21px 17px !important; }
+.journal-course-meta { display:flex; align-items:center; flex-wrap:wrap; gap:8px; color:#8b7967; font-size:8px; font-weight:650; letter-spacing:.06em; line-height:1.5; text-transform:uppercase; }
+.journal-course-meta span { color:#8a642e; font-weight:800; }
+.journal-course-meta i { width:4px; height:4px; flex:0 0 auto; border-radius:50%; background:#c5a15a; }
+.journal-course-details h2 { margin:16px 0 10px !important; color:#2b2024 !important; font-family:'Playfair Display',Georgia,serif; font-size:clamp(22px,2vw,27px) !important; font-weight:500 !important; letter-spacing:-.65px !important; line-height:1.12; }
+.journal-course-details .catalog-description { max-width:340px; color:#75695f; font-size:11px; line-height:1.8; }
+.journal-course-footer { align-items:center; margin-top:auto; padding-top:17px !important; border-top:1px solid #e5d9c8; color:#988a7a; font-size:7px; font-weight:750; letter-spacing:.12em; }
+.journal-course-footer .course-ai-trigger { padding:5px 0 5px 8px; color:#641e32; font-size:9px; font-weight:800; letter-spacing:0; }
+.journal-course-footer .course-ai-trigger span { margin-left:6px; color:#bd9658; font-size:14px; }
+.journal-course-footer .course-ai-trigger:hover { color:#a05b48; }
+.journal-catalogue .catalog-pagination { gap:22px; margin-top:42px; padding-top:23px; border-top:1px solid #d8cbb8; }
+.journal-catalogue .catalog-pagination>span { color:#806b54; font-family:'Playfair Display',Georgia,serif; font-size:14px; font-weight:500; }
+@media(min-width:1100px) {
+ .journal-course-card:nth-child(6n + 1) .journal-course-art { height:265px !important; min-height:265px; }
+ .journal-course-card:nth-child(6n + 1) .journal-course-details { min-height:235px; padding:24px 24px 19px !important; }
+ .journal-course-card:nth-child(6n + 1) .journal-course-details h2 { font-size:31px !important; }
+}
+@media(max-width:900px) {
+ .journal-course-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+ .journal-course-art { height:210px !important; min-height:210px; }
+ .journal-course-details { min-height:215px; padding:18px !important; }
+}
+@media(max-width:620px) {
+ .journal-course-grid { grid-template-columns:1fr; gap:18px; }
+ .journal-course-art { height:235px !important; min-height:235px; }
+ .journal-course-details { min-height:205px; padding:19px !important; }
+ .journal-course-details h2 { font-size:26px !important; }
+ .journal-course-footer { gap:9px; font-size:6px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .journal-course-card,.journal-course-image { transition:none; }
+ .journal-course-card:hover { transform:none; }
+}

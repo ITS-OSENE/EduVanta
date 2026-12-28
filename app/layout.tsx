@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { auth } from "@/auth";
-import HolidayGreeting from "./holiday-greeting";
+import { Suspense } from "react";
+import HolidayGreetingServer from "./holiday-greeting-server";
 import "./globals.css";
 import "./identity.css";
 
@@ -13,14 +13,12 @@ export const metadata: Metadata = {
   description: "Knowledge shapes the future. An academic home for curious minds.",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const session = await auth();
-  const displayName = session?.user?.name || "Student";
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         {children}
-        {session?.user && <HolidayGreeting displayName={displayName} />}
+        <Suspense fallback={null}><HolidayGreetingServer /></Suspense>
       </body>
     </html>
   );

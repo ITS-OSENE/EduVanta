@@ -6486,3 +6486,156 @@ h1, h2, h3 {
  .journal-course-card,.journal-course-image { transition:none; }
  .journal-course-card:hover { transform:none; }
 }
+
+/* EduVanta course assistant — academic study desk */
+.course-ai-dialog {
+  width:min(920px,calc(100% - 36px));
+  max-width:920px;
+  max-height:min(820px,calc(100dvh - 36px));
+  padding:0;
+  overflow:visible;
+  border:1px solid #cbb99e;
+  border-radius:3px;
+  background:#f5efe3;
+  color:#2d2025;
+  box-shadow:0 32px 100px #170d1380;
+}
+.course-ai-dialog::backdrop { background:#21151bc2; backdrop-filter:blur(7px); }
+.course-ai-panel {
+  display:grid;
+  grid-template-rows:auto auto minmax(190px,1fr) auto auto;
+  max-height:min(820px,calc(100dvh - 36px));
+  overflow:hidden;
+  border-radius:3px;
+  background:#f5efe3;
+}
+.course-ai-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:23px 27px 19px;
+  border-bottom:1px solid #ded2bf;
+  background:#641e32;
+  color:#fff8ec;
+}
+.course-ai-heading { display:flex; align-items:center; gap:15px; min-width:0; }
+.course-ai-icon {
+  display:grid;
+  width:43px;
+  height:43px;
+  flex:0 0 auto;
+  place-items:center;
+  border:1px solid #c5a15a;
+  border-radius:50%;
+  color:#e4c98e;
+  font-size:21px;
+}
+.course-ai-heading>div { min-width:0; }
+.course-ai-heading p { margin:0 0 5px; color:#e4c98e; font-size:8px; font-weight:800; letter-spacing:.18em; }
+.course-ai-heading h2 { overflow:hidden; margin:0; color:#fff8ec; font-family:'Playfair Display',Georgia,serif; font-size:clamp(21px,3vw,29px); font-weight:500; text-overflow:ellipsis; }
+.course-ai-heading>div>span { display:block; margin-top:5px; color:#e4d5c3; font-size:9px; }
+.course-ai-close {
+  display:grid;
+  width:37px;
+  height:37px;
+  flex:0 0 auto;
+  place-items:center;
+  border:1px solid #ffffff55;
+  border-radius:50%;
+  background:transparent;
+  color:#fff8ec;
+  font-size:22px;
+  cursor:pointer;
+}
+.course-ai-close:hover { border-color:#c5a15a; color:#e4c98e; }
+.course-ai-disclaimer {
+  margin:0;
+  padding:12px 27px;
+  border-bottom:1px solid #e3d8c8;
+  background:#eee5d7;
+  color:#766b62;
+  font-size:10px;
+  line-height:1.65;
+}
+.course-ai-messages {
+  min-height:240px;
+  overflow-y:auto;
+  padding:25px clamp(17px,4vw,42px);
+  background:linear-gradient(#f5efe3,#f2eadc);
+}
+.course-ai-message { max-width:min(690px,88%); margin:0 0 17px; padding:15px 17px; border:1px solid #e0d3c1; border-radius:2px; background:#fffaf2; box-shadow:0 3px 0 #e8dece; }
+.course-ai-message>span { color:#8b6a36; font-size:8px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+.course-ai-message p { margin:8px 0 0; color:#43373a; font-size:12px; line-height:1.85; white-space:pre-wrap; }
+.course-ai-message-user { margin-left:auto; border-color:#d7c4a7; background:#eadfce; }
+.course-ai-message-user>span { color:#641e32; }
+.course-ai-thinking { display:flex; align-items:center; gap:10px; color:#806b54; font-size:11px; }
+.course-ai-suggestions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; padding:0 27px 18px; }
+.course-ai-suggestions button {
+  min-height:64px;
+  padding:12px 13px;
+  border:1px solid #d8cbb8;
+  border-radius:2px;
+  background:#fffaf2;
+  color:#641e32;
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:13px;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color 160ms ease,background 160ms ease,transform 160ms ease;
+}
+.course-ai-suggestions button:hover { transform:translateY(-2px); border-color:#c5a15a; background:#f0e6d7; }
+.course-ai-form {
+  position:relative;
+  display:grid;
+  gap:9px;
+  margin:0 20px 20px;
+  padding:14px 16px 12px;
+  border:1px solid #d6c7b2;
+  border-radius:2px;
+  background:#fffaf2;
+  box-shadow:0 4px 0 #e8dece;
+}
+.course-ai-form textarea {
+  width:100%;
+  min-height:85px;
+  resize:vertical;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#2d2025;
+  font:inherit;
+  font-size:13px;
+  line-height:1.7;
+}
+.course-ai-form textarea::placeholder { color:#9a8b7b; }
+.course-ai-form-footer { display:flex; align-items:center; gap:12px; padding-top:10px; border-top:1px solid #e9dfd1; }
+.course-ai-form-footer>span { flex:1; color:#958675; font-size:8px; line-height:1.5; }
+.course-ai-attach-button { width:38px; height:38px; border:1px solid #d8cbb8; border-radius:50%; background:#f5efe3; color:#641e32; font-size:21px; cursor:pointer; }
+.course-ai-form-footer button[type="submit"] { min-width:105px; min-height:40px; border:0; border-radius:2px; background:#641e32; color:#fff8ec; font-size:10px; font-weight:800; letter-spacing:.08em; cursor:pointer; }
+.course-ai-form-footer button[type="submit"]:hover:not(:disabled) { background:#421725; }
+.course-ai-form-footer button:disabled { cursor:not-allowed; opacity:.5; }
+.course-ai-action-menu { border:1px solid #d8cbb8; border-radius:2px; background:#fffaf2; box-shadow:0 15px 40px #30202724; }
+.course-ai-action { color:#2d2025; }
+.course-ai-action:hover,.course-ai-action:focus-visible { background:#eee5d7; }
+.course-ai-action-copy small { color:#817568; }
+.course-ai-action-icon { color:#8b6a36; }
+.course-ai-action-icon-file { border-color:#c5a15a; color:#641e32; }
+.course-ai-action-search { border-color:#e5d9c8; }
+.course-ai-action-search input { color:#2d2025; }
+.course-ai-action-search input::placeholder { color:#958675; }
+.course-ai-action kbd { border-color:#ded2bf; background:#f5efe3; color:#766b62; }
+@media(max-width:620px) {
+ .course-ai-dialog { width:calc(100% - 16px); max-height:calc(100dvh - 16px); }
+ .course-ai-panel { max-height:calc(100dvh - 16px); }
+ .course-ai-header { padding:16px 14px 13px; }
+ .course-ai-disclaimer { padding:10px 14px; font-size:9px; }
+ .course-ai-messages { min-height:150px; padding:15px 13px; }
+ .course-ai-suggestions { grid-template-columns:1fr; gap:6px; padding:0 13px 12px; }
+ .course-ai-suggestions button { min-height:43px; font-size:12px; }
+ .course-ai-form { margin:0 9px 10px; padding:9px; }
+ .course-ai-form textarea { min-height:75px; font-size:13px; }
+ .course-ai-form-footer { gap:7px; }
+ .course-ai-form-footer>span { font-size:7px; }
+ .course-ai-form-footer button[type="submit"] { min-width:75px; min-height:38px; }
+}

@@ -178,7 +178,8 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
                     className="course-image journal-course-image"
                     height={480}
                     sizes="(max-width: 680px) 100vw, (max-width: 1050px) 50vw, 33vw"
-                    src={course.image}
+                    src={`/api/course-art/${encodeURIComponent(course.id)}`}
+                    unoptimized
                     width={720}
                   />
                   <span className="journal-course-number">0{(page - 1) * pageSize + index + 1}</span>

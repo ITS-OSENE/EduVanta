@@ -6,9 +6,9 @@ import SiteHeader from "../site-header";
 import PracticeQuiz from "./practice-quiz";
 
 export const metadata: Metadata = {
-  title: "Quizzes and Tests | EduVanta",
+  title: "Practice, Tests and Exams | EduVanta",
   description:
-    "Practice university subjects with AI-generated quizzes and timed tests across the EduVanta course catalog.",
+    "Build practice quizzes, timed tests and long-form examinations with up to 1,000 questions across the EduVanta course catalog.",
 };
 
 export default function PracticePage() {
@@ -18,7 +18,7 @@ export default function PracticePage() {
       <main className="practice-page">
         <section className="practice-hero section-wrap">
           <p className="eyebrow">
-            <span className="eyebrow-dot" /> YOUR NEXT STUDY SESSION
+            <span className="eyebrow-dot" /> THE EDVANTA ASSESSMENT STUDIO
           </p>
           <h1>
             Learn it. Practice it.
@@ -31,7 +31,7 @@ export default function PracticePage() {
           </p>
         </section>
 
-        <section className="practice-content section-wrap" aria-label="Quizzes and tests">
+        <section className="practice-content section-wrap" aria-label="Practice, tests and examinations">
           <PracticeQuiz courses={courseCatalog} />
           <p className="practice-catalog-link">
             Looking for a course? <Link href="/courses">Explore all courses <span aria-hidden="true">→</span></Link>

@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     >
       <p className="legal-lead">EduVanta respects your privacy. This policy applies when you visit the website, create or use an account, or use learning features. It is intended to explain our practices in line with applicable Nigerian data-protection law, including the Nigeria Data Protection Act 2023.</p>
 
-      <section><h2>1. Who is responsible for your information?</h2><p>EduVanta operates this learning platform and is responsible for deciding why and how personal information is used for the services described here. Privacy enquiries and requests should be directed to: <strong>[Add EduVanta's official privacy contact email before public launch]</strong>.</p></section>
+      <section><h2>1. Who is responsible for your information?</h2><p>EduVanta operates this learning platform and is responsible for deciding why and how personal information is used for the services described here. Privacy enquiries and requests should be directed to: <strong>eduvanta03@gmail.com</strong>.</p></section>
 
       <section><h2>2. Information we collect</h2><ul><li><strong>Account information:</strong> name, email address and profile image made available through Google sign-in.</li><li><strong>Sign-in and security records:</strong> Google account identifiers and authentication information needed to connect your account, plus session identifiers and expiry information used to keep you signed in.</li><li><strong>Study requests:</strong> the course selected, questions and instructions you submit to the AI study helper, and the material or attachments you choose to provide.</li><li><strong>Technical information:</strong> basic request, device and diagnostic information that may be processed by our hosting, database and security providers to operate and protect the website.</li></ul><p>Please avoid including sensitive personal information about yourself or another person in study prompts or uploaded materials unless it is genuinely necessary and you are authorised to share it.</p></section>
 
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
 
       <section><h2>11. Changes to this policy</h2><p>We may update this policy when the service, providers or legal requirements change. The latest version and its effective date will be published on this page.</p></section>
 
-      <section><h2>12. Contact and complaints</h2><p>For privacy questions or to exercise a data-protection right, contact: <strong>[Add EduVanta's official privacy contact email before public launch]</strong>. If you are not satisfied with our response, you may contact the Nigeria Data Protection Commission.</p></section>
+      <section><h2>12. Contact and complaints</h2><p>For privacy questions or to exercise a data-protection right, contact: <strong>eduvanta03@gmail.com</strong>. If you are not satisfied with our response, you may contact the Nigeria Data Protection Commission.</p></section>
     </LegalPage>
   );
 }

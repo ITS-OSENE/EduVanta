@@ -11,9 +11,9 @@ type SiteHeaderProps = {
 
 const navigation = [
   { id: "home", label: "Home", href: "/#top", homeHref: "#top" },
-  { id: "courses", label: "Explore Courses", href: "/courses" },
+  { id: "courses", label: "Course Catalogue", href: "/courses" },
   { id: "membership", label: "Membership", href: "/membership" },
-  { id: "practice", label: "Quizzes and Tests", href: "/practice", homeHref: "#practice" },
+  { id: "practice", label: "Practice & Tests", href: "/practice", homeHref: "#practice" },
   { id: "about", label: "About Us", href: "/about", homeHref: "#about-us" },
 ];
 
@@ -32,7 +32,7 @@ async function HeaderAuthAction() {
   if (!session?.user) {
     return (
       <Link className="header-cta login-cta" href="/login">
-        Login
+        Sign in
       </Link>
     );
   }

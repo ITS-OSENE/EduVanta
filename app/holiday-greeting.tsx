@@ -33,7 +33,7 @@ function holidaysFor(year: number): Holiday[] {
     { key: "good-friday", title: "A peaceful Good Friday", message: n => `Wishing you, ${n}, a peaceful Good Friday and a time for reflection.`, date: dateKey(offsetDate(easter, -2)) },
     { key: "easter-saturday", title: "Blessed Easter Saturday", message: n => `Warm wishes to you, ${n}, this Easter Saturday.`, date: dateKey(offsetDate(easter, -1)) },
     { key: "easter-sunday", title: "Happy Easter Sunday!", message: n => `Happy Easter, ${n}! May this day bring hope, peace and renewed joy.`, date: dateKey(easter) },
-    { key: "mothers-day", title: "Happy Mother’s Day!", message: n => `Happy Mother’s Day, ${n}! Wishing you and the mothers and mother figures in your life a beautiful day.`, date: dateKey(nthWeekday(year, 4, 0, 2)) },
+    { key: "mothers-day", title: "Happy Mothering Sunday!", message: n => `Happy Mothering Sunday, ${n}! Wishing you and the mothers and mother figures in your life a beautiful day.`, date: dateKey(offsetDate(easter, -21)) },
     { key: "workers-day", title: "Happy Workers’ Day!", message: n => `Happy Workers’ Day, ${n}! We celebrate the dedication and effort that help our communities grow.`, date: dateKey(fixed(5, 1)) },
     { key: "childrens-day-ng", title: "Happy Children’s Day!", message: n => `Happy Children’s Day, ${n}! Keep being curious, creative and eager to learn.`, date: dateKey(fixed(5, 27)) },
     { key: "democracy-day-ng", title: "Happy Democracy Day!", message: n => `Happy Democracy Day, ${n}. May we keep building a thoughtful, fair and hopeful future.`, date: dateKey(fixed(6, 12)) },

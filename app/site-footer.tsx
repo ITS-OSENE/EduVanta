@@ -28,6 +28,15 @@ const footerSections = [
       { href: "/#top", label: "Back to homepage" },
     ],
   },
+  {
+    title: "Legal",
+    label: "Legal information",
+    links: [
+      { href: "/terms", label: "Terms & Conditions" },
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/cookies", label: "Cookie Policy" },
+    ],
+  },
 ];
 
 export default function SiteFooter() {
@@ -36,17 +45,8 @@ export default function SiteFooter() {
       <div className="footer-main">
         <div className="footer-brand-block">
           <Link className="brand footer-brand" href="/#top" aria-label="EduVanta home">
-            <Image
-              src={graduation}
-              alt=""
-              width={42}
-              height={42}
-              className="brand-mark"
-            />
-            <span>
-              Edu<span className="brand-accent">Vanta</span>
-              <span className="brand-period">.</span>
-            </span>
+            <Image src={graduation} alt="" width={42} height={42} className="brand-mark" />
+            <span>Edu<span className="brand-accent">Vanta</span><span className="brand-period">.</span></span>
           </Link>
           <p className="footer-tagline">LEARN. GROW. EXCEL.</p>
           <p>
@@ -55,26 +55,18 @@ export default function SiteFooter() {
           </p>
         </div>
         {footerSections.map((section) => (
-          <nav
-            aria-label={section.label}
-            className="footer-links"
-            key={section.title}
-          >
+          <nav aria-label={section.label} className="footer-links" key={section.title}>
             <h2 className="footer-heading">{section.title}</h2>
             <ul>
               {section.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
-                </li>
+                <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
               ))}
             </ul>
           </nav>
         ))}
       </div>
       <div className="footer-bottom">
-        <span className="footer-copyright">
-          © 2026 EduVanta. All rights reserved.
-        </span>
+        <span className="footer-copyright">© 2026 EduVanta. All rights reserved.</span>
         <span>Learn. Grow. Excel.</span>
       </div>
     </footer>

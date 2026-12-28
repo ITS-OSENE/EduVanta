@@ -6,7 +6,7 @@ import { auth } from "@/auth";
 import graduation from "../graduation.png";
 
 type SiteHeaderProps = {
-  activePage: "home" | "courses" | "membership" | "practice" | "about";
+  activePage: "home" | "courses" | "membership" | "practice" | "about" | "legal";
 };
 
 const navigation = [

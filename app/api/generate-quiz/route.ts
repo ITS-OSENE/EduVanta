@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { courseId, difficulty, mode, questionCount } = body;
+  const { courseId, difficulty, mode, questionCount, batchNumber } = body;
   if (typeof courseId !== "string" || courseId.length > 100) {
     return Response.json({ error: "Choose a valid course." }, { status: 400 });
   }
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
           "Each question must have exactly four plausible choices and one unambiguous correct answer.",
           "Explanations should briefly teach why the correct answer is right.",
         ].join(" "),
-        input: `Create exactly ${questionCount} ${difficulty}-difficulty questions for the university course "${course.title}" (${course.discipline}, ${course.faculty}). The student selected ${mode} mode. Cover useful concepts in this subject without repeating questions.`,
+        input: `Create exactly ${questionCount} ${difficulty}-difficulty questions for the university course "${course.title}" (${course.discipline}, ${course.faculty}). The student selected ${mode} mode. This is generation batch ${typeof batchNumber === "number" ? batchNumber + 1 : 1}. Focus this batch on a varied set of concepts and avoid duplicate or near-duplicate questions within the batch.`,
         text: {
           format: {
             type: "json_schema",

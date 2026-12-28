@@ -61,7 +61,7 @@ export async function POST(request: Request) {
   }
   if (mode !== "quiz" && mode !== "test") {
     return Response.json(
-      { error: "Choose quiz or test mode." },
+      { error: "Choose practice quiz, timed test, or full examination." },
       { status: 400 },
     );
   }
@@ -133,7 +133,7 @@ export async function POST(request: Request) {
             },
           },
         },
-        max_output_tokens: 2_600,
+        max_output_tokens: 4_000,
         store: false,
       }),
       signal: AbortSignal.timeout(60_000),

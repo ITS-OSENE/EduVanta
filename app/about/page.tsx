@@ -22,9 +22,9 @@ export default function AboutPage() {
               <span className="eyebrow-dot" /> ABOUT EDUVANTA
             </p>
             <h1 id="about-page-title">
-              Learning is for
+              A more considered
               <br />
-              <span>every next step.</span>
+              <span>way to learn.</span>
             </h1>
             <p>
               EduVanta is a study space for university students to explore
@@ -64,8 +64,8 @@ export default function AboutPage() {
 
         <section className="about-purpose section-wrap" aria-labelledby="about-purpose-title">
           <div className="about-purpose-heading">
-            <p className="eyebrow">WHY EDUVANTA EXISTS</p>
-            <h2 id="about-purpose-title">Make the next step in learning feel clearer.</h2>
+            <p className="eyebrow">OUR PURPOSE</p>
+            <h2 id="about-purpose-title">Make learning feel focused, thoughtful and rewarding.</h2>
           </div>
           <div className="about-purpose-copy">
             <p>
@@ -84,8 +84,8 @@ export default function AboutPage() {
         <section className="about-approach-section" aria-labelledby="about-approach-title">
           <div className="about-approach-inner section-wrap">
             <div className="about-section-heading">
-              <p className="eyebrow">OUR APPROACH</p>
-              <h2 id="about-approach-title">A useful place to learn, step by step.</h2>
+              <p className="eyebrow">THE EDUVANTA METHOD</p>
+              <h2 id="about-approach-title">Explore. Understand. Practise.</h2>
               <p>
                 Explore a subject, work through an idea, and check what’s
                 starting to make sense.
@@ -94,7 +94,7 @@ export default function AboutPage() {
             <div className="about-approach-grid">
               <article className="about-approach-card">
                 <span className="about-approach-number">01</span>
-                <h3>Explore widely</h3>
+                <h3>Explore with curiosity</h3>
                 <p>
                   Browse {courseCatalog.length} university courses across
                   {` ${new Set(courseCatalog.map((course) => course.facultyLabel)).size} `}
@@ -104,7 +104,7 @@ export default function AboutPage() {
               </article>
               <article className="about-approach-card">
                 <span className="about-approach-number">02</span>
-                <h3>Understand ideas</h3>
+                <h3>Build understanding</h3>
                 <p>
                   Ask the course AI helper for explanations, examples, and
                   study support when you want a concept explained another way.
@@ -113,7 +113,7 @@ export default function AboutPage() {
               </article>
               <article className="about-approach-card">
                 <span className="about-approach-number">03</span>
-                <h3>Practice actively</h3>
+                <h3>Practise with purpose</h3>
                 <p>
                   Generate a quiz or timed test, then review your answers
                   and explanations to keep building confidence.

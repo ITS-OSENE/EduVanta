@@ -70,27 +70,34 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
     setPhase("loading");
 
     try {
-      for (let batchNumber = 0; batchNumber < totalBatches; batchNumber += 1) {
-        const batchSize = Math.min(10, questionCount - generatedQuestions.length);
-        const response = await fetch("/api/generate-quiz", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ courseId, difficulty, mode, questionCount: batchSize, batchNumber }),
-        });
-        let responseBody: unknown;
-        try { responseBody = await response.json(); }
-        catch { throw new Error("The question generator returned an unreadable response."); }
-        if (!response.ok) {
-          throw new Error(isRecord(responseBody) && typeof responseBody.error === "string"
-            ? responseBody.error : "A question batch could not be generated. Please try again.");
-        }
-        if (!isRecord(responseBody) || !isGeneratedQuiz(responseBody.quiz, batchSize)) {
-          throw new Error("The question generator returned an incomplete batch. Please try again.");
-        }
-        generatedQuestions.push(...responseBody.quiz.questions);
-        setGenerationProgress({ completed: batchNumber + 1, total: totalBatches });
-      }
-    } catch (generationError) {
+      const concurrency = 3;
+      for (let batchStart = 0; batchStart < totalBatches; batchStart += concurrency) {
+        const batchNumbers = Array.from(
+          { length: Math.min(concurrency, totalBatches - batchStart) },
+          (_, offset) => batchStart + offset,
+        );
+        const batchResults = await Promise.all(batchNumbers.map(async (batchNumber) => {
+          const batchSize = Math.min(10, questionCount - batchNumber * 10);
+          const response = await fetch("/api/generate-quiz", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ courseId, difficulty, mode, questionCount: batchSize, batchNumber }),
+          });
+          let responseBody: unknown;
+          try { responseBody = await response.json(); }
+          catch { throw new Error("The question generator returned an unreadable response."); }
+          if (!response.ok) {
+            throw new Error(isRecord(responseBody) && typeof responseBody.error === "string"
+              ? responseBody.error : "A question batch could not be generated. Please try again.");
+          }
+          if (!isRecord(responseBody) || !isGeneratedQuiz(responseBody.quiz, batchSize)) {
+            throw new Error("The question generator returned an incomplete batch. Please try again.");
+          }
+          return responseBody.quiz.questions;
+        }));
+        batchResults.forEach((questions) => generatedQuestions.push(...questions));
+        setGenerationProgress({ completed: Math.min(batchStart + concurrency, totalBatches), total: totalBatches });
+      }    } catch (generationError) {
       setError(generationError instanceof Error ? generationError.message
         : "Could not generate the questions. Check your connection and try again.");
       setPhase("setup");
@@ -361,7 +368,7 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
       >
         {phase === "loading"
           ? "Generating questions…"
-          : <>Generate {mode === "test" ? "test" : "quiz"} <span aria-hidden="true">→</span></>}
+          : <>Generate {mode === "exam" ? "examination" : mode === "test" ? "test" : "quiz"} <span aria-hidden="true">→</span></>}
       </button>
       <p className="practice-disclaimer">
         AI-generated from general subject knowledge. Questions may not match your university’s specific syllabus.

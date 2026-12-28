@@ -70,7 +70,7 @@ export default function HolidayGreeting({ displayName }: { displayName: string }
   }
 
   if (!holiday || !visible) return null;
-  const name = displayName.trim().split(/\\s+/)[0] || "Student";
+  const name = displayName.trim().split(/\s+/)[0] || "Student";
   return (
     <div className="ev-holiday-backdrop" role="presentation" onClick={dismiss}>
       <section className="ev-holiday-dialog" role="dialog" aria-modal="true" aria-labelledby="ev-holiday-title" onClick={event => event.stopPropagation()}>

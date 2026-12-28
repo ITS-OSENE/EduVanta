@@ -169,29 +169,30 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
 
       {visibleCourses.length > 0 ? (
         <>
-          <div className="course-grid catalog-grid">
-            {visibleCourses.map((course) => (
-              <article className="course-card catalog-course-card" key={course.id}>
-                <div className={`course-art ${course.className}`}>
-                  <span className="course-level">Undergraduate</span>
+          <div className="course-grid catalog-grid journal-course-grid">
+            {visibleCourses.map((course, index) => (
+              <article className={`course-card catalog-course-card journal-course-card journal-course-card-${index % 6}`} key={course.id}>
+                <div className={`course-art journal-course-art ${course.className}`}>
                   <Image
-                    alt=""
-                    className="course-image"
-                    height={112}
-                    sizes="112px"
+                    alt={`${course.title} course image`}
+                    className="course-image journal-course-image"
+                    height={480}
+                    sizes="(max-width: 680px) 100vw, (max-width: 1050px) 50vw, 33vw"
                     src={course.image}
-                    width={112}
+                    unoptimized
+                    width={720}
                   />
-                  <span className="course-art-caption">{course.discipline}</span>
+                  <span className="journal-course-number">0{(page - 1) * pageSize + index + 1}</span>
+                  <span className="journal-course-level">UNDERGRADUATE</span>
+                  <span className="journal-course-image-caption">{course.discipline}</span>
+                  <span className="journal-course-image-shade" aria-hidden="true" />
                 </div>
-                <div className="course-details">
-                  <div className="course-meta">
-                    <span>{course.facultyLabel}</span><i />{course.discipline}
-                  </div>
+                <div className="course-details journal-course-details">
+                  <div className="journal-course-meta"><span>{course.facultyLabel}</span><i />{course.discipline}</div>
                   <h2>{course.title}</h2>
-                  <p className="catalog-description">University-level course</p>
-                  <div className="catalog-card-footer">
-                    <span>Undergraduate studies</span>
+                  <p className="catalog-description">Explore key ideas, foundational knowledge, and new perspectives in {course.title.toLowerCase()}.</p>
+                  <div className="catalog-card-footer journal-course-footer">
+                    <span>EDUVANTA ACADEMIC LIBRARY</span>
                     <button
                       aria-haspopup="dialog"
                       aria-label={`Ask AI about ${course.title}`}
@@ -199,7 +200,7 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
                       onClick={() => setSelectedCourse(course)}
                       type="button"
                     >
-                      Ask AI <span aria-hidden="true">↗</span>
+                      Explore with AI <span aria-hidden="true">↗</span>
                     </button>
                   </div>
                 </div>

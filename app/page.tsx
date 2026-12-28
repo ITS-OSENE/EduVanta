@@ -7,226 +7,48 @@ import SiteHeader from "./site-header";
 
 const courseCount = courseCatalog.length;
 const areaCount = new Set(courseCatalog.map((course) => course.facultyLabel)).size;
+const heroCourse = featuredCourses[0];
 
 export const metadata: Metadata = {
-  title: "EduVanta | A more thoughtful way to learn",
-  description:
-    "Explore university subjects, strengthen your understanding, and practise with purpose on EduVanta.",
+  title: "EduVanta | Knowledge shapes the future",
+  description: "An academic home for curious minds. Explore university courses, build understanding, and practise with purpose.",
 };
 
-function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="arrow-icon">
-      <path
-        d="M4.167 10h11.666m0 0L10 4.167M15.833 10 10 15.833"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+function Arrow() {
+  return <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m0 0-5-5m5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
 export default function Home() {
-  const heroCourse = featuredCourses[0];
-
-  return (
-    <div className="home-page">
-      <SiteHeader activePage="home" />
-
-      <main id="top">
-        <section className="home-hero section-wrap" aria-labelledby="home-title">
-          <div className="home-hero-copy">
-            <p className="eyebrow">
-              <span className="eyebrow-dot" /> THE DIGITAL STUDY HALL
-            </p>
-            <h1 id="home-title">
-              A more thoughtful
-              <br />
-              <span>way to learn.</span>
-            </h1>
-            <p className="home-hero-description">
-              Explore university subjects, get help when a topic feels tricky,
-              and make every study session count.
-            </p>
-            <div className="home-hero-actions">
-              <Link className="home-button home-button-primary" href="/courses">
-                Explore courses <ArrowIcon />
-              </Link>
-              <Link className="home-text-link" href="/practice">
-                Explore practice <span aria-hidden="true">↗</span>
-              </Link>
+  return <div className="ev-home">
+    <SiteHeader activePage="home" />
+    <main id="top">
+      <section className="ev-masthead">
+        <div className="ev-masthead-inner">
+          <div className="ev-edition"><span>EDUVANTA</span><i /> THE MODERN ACADEMIC HOUSE <i /> EST. FOR THE CURIOUS</div>
+          <div className="ev-hero-grid">
+            <div className="ev-hero-copy">
+              <p className="ev-kicker"><span>01</span> A PLACE FOR BIGGER QUESTIONS</p>
+              <h1>Knowledge<br /><em>shapes</em> the<br />future.</h1>
+              <p className="ev-hero-description">An academic home for curious minds. Discover your discipline, make sense of complex ideas, and turn learning into lasting progress.</p>
+              <div className="ev-hero-actions"><Link className="ev-button ev-button-gold" href="/courses">Enter the catalogue <Arrow /></Link><Link className="ev-underlink" href="/about">The EduVanta philosophy <span>↗</span></Link></div>
+              <div className="ev-hero-index"><b>01—07</b><span>DISCIPLINES TO EXPLORE</span></div>
             </div>
-            <p className="home-hero-footnote">
-              Thoughtful study. One step at a time.
-            </p>
-          </div>
-
-          <div className="home-hero-art" aria-label={`Explore ${heroCourse.title} and more`}>
-            <div className="home-hero-photo">
-              <Image
-                alt=""
-                className="home-hero-image"
-                fill
-                priority
-                sizes="(max-width: 680px) 100vw, 48vw"
-                src={heroCourse.image}
-              />
-              <div className="home-hero-photo-shade" />
-              <div className="home-hero-photo-copy">
-                <span>THE EDUVANTA APPROACH</span>
-                <strong>Explore a subject. Ask better questions. Keep progressing.</strong>
-              </div>
-            </div>
-            <div className="home-hero-note">
-              <span className="home-hero-note-mark" aria-hidden="true">✦</span>
-              <span>
-                <strong>Study with intention</strong>
-                <small>Courses, guided support and practice</small>
-              </span>
-            </div>
-            <div className="home-hero-count">
-              <strong>{courseCount}</strong>
-              <span>university courses<br />to explore</span>
+            <div className="ev-hero-visual">
+              <div className="ev-image-frame"><Image src={heroCourse.image} alt="" fill priority sizes="(max-width: 760px) 100vw, 48vw" className="ev-hero-image" /><div className="ev-image-caption"><span>THE ART OF UNDERSTANDING</span><b>Every subject opens<br />a new perspective.</b></div></div>
+              <div className="ev-visual-stamp"><span>EV</span><small>LEARN<br />WITH INTENT</small></div><div className="ev-visual-side">A THOUGHTFUL APPROACH TO HIGHER LEARNING</div>
             </div>
           </div>
-        </section>
-
-        <section className="home-proof-strip section-wrap" aria-label="EduVanta at a glance">
-          <div className="home-proof-item">
-            <strong>{courseCount}</strong>
-            <span>university courses</span>
-          </div>
-          <div className="home-proof-item">
-            <strong>{areaCount}</strong>
-            <span>academic fields</span>
-          </div>
-          <div className="home-proof-item">
-            <strong>One</strong>
-            <span>step at a time</span>
-          </div>
-        </section>
-
-        <section className="home-courses section-wrap" id="courses" aria-labelledby="courses-title">
-          <div className="home-section-heading">
-            <div>
-              <p className="eyebrow">THE COURSE CATALOGUE</p>
-              <h2 id="courses-title">Choose a discipline. <span>Deepen your understanding.</span></h2>
-            </div>
-            <p>
-              Browse university subjects across science, health, business,
-              humanities, and more.
-            </p>
-          </div>
-          <div className="home-course-grid">
-            {featuredCourses.map((course) => (
-              <Link
-                aria-label={`Explore ${course.title} and other courses`}
-                className="home-course-card"
-                href="/courses"
-                key={course.id}
-              >
-                <div className="home-course-image">
-                  <Image
-                    alt=""
-                    className="home-course-photo"
-                    fill
-                    sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw"
-                    src={course.image}
-                  />
-                  <span className="home-course-area">{course.facultyLabel}</span>
-                </div>
-                <div className="home-course-content">
-                  <span>{course.discipline}</span>
-                  <h3>{course.title}</h3>
-                  <span className="home-course-link">
-                    Explore courses <ArrowIcon />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <Link className="home-all-courses" href="/courses">
-            Browse all {courseCount} courses <ArrowIcon />
-          </Link>
-        </section>
-
-        <section className="home-practice-section" id="practice" aria-labelledby="practice-title">
-          <div className="home-practice-inner section-wrap">
-            <div className="home-practice-copy">
-              <p className="eyebrow">THE EXAMINATION ROOM</p>
-              <h2 id="practice-title">
-                Build confidence through <span>deliberate practice.</span>
-              </h2>
-              <p>
-                Create an AI-generated quiz or timed test for any course.
-                Answer at your own pace, then review explanations that help
-                make each idea clearer.
-              </p>
-              <Link className="home-button home-button-light" href="/practice">
-                Build a practice session <ArrowIcon />
-              </Link>
-              <small>Choose 5 or 10 questions across all {courseCount} courses.</small>
-            </div>
-            <div className="home-quiz-preview" aria-hidden="true">
-              <div className="home-quiz-preview-top">
-                <span>BIOLOGY · PRACTICE QUIZ</span>
-                <span>01 / 05</span>
-              </div>
-              <h3>Which structure is responsible for producing most of a cell’s ATP?</h3>
-              <div className="home-quiz-option">A <span>Ribosome</span></div>
-              <div className="home-quiz-option is-selected">B <span>Mitochondrion</span><b>✓</b></div>
-              <div className="home-quiz-option">C <span>Golgi apparatus</span></div>
-              <div className="home-quiz-progress"><span /></div>
-              <div className="home-quiz-preview-bottom">
-                <span>Keep going — you’re learning.</span>
-                <span>→</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="home-membership-section section-wrap" aria-labelledby="membership-title">
-          <div className="home-membership-card">
-            <div className="home-membership-copy">
-              <p className="eyebrow">FOR LEARNERS READY TO GO FURTHER</p>
-              <h2 id="membership-title">A more expansive study experience.</h2>
-              <p>
-                EduVanta Premium brings extra learning tools together in one
-                monthly membership for students ready to go further.
-              </p>
-            </div>
-            <ul className="home-membership-list">
-              <li><span aria-hidden="true">✓</span> Advanced university courses</li>
-              <li><span aria-hidden="true">✓</span> More AI study support</li>
-              <li><span aria-hidden="true">✓</span> Unlimited quizzes and practice tests</li>
-            </ul>
-            <Link className="home-button home-button-primary" href="/membership">
-              Explore membership <ArrowIcon />
-            </Link>
-          </div>
-        </section>
-
-        <section className="home-about section-wrap" id="about-us" aria-labelledby="about-title">
-          <div>
-            <p className="eyebrow">OUR ACADEMIC APPROACH</p>
-            <h2 id="about-title">Learning deserves care, clarity and curiosity.</h2>
-          </div>
-          <div className="home-about-details">
-            <p>
-              EduVanta is a welcoming place to explore university subjects,
-              untangle challenging ideas, and keep building confidence—one
-              question at a time.
-            </p>
-            <Link className="home-about-link" href="/about">
-              Discover our approach <ArrowIcon />
-            </Link>
-          </div>
-        </section>
-      </main>
-
-      <SiteFooter />
-    </div>
-  );
+          <div className="ev-masthead-bottom"><span>LEARN. GROW. EXCEL.</span><span>AN OPEN DOOR TO DEEPER KNOWLEDGE</span><span>SCROLL TO EXPLORE ↓</span></div>
+        </div>
+      </section>
+      <section className="ev-ledger" aria-label="EduVanta at a glance"><div className="ev-ledger-label">THE ACADEMIC REGISTER</div><div><strong>{courseCount}</strong><span>COURSES IN THE CATALOGUE</span></div><div><strong>{areaCount}</strong><span>ACADEMIC FIELDS</span></div><div><strong>∞</strong><span>ROOM TO KEEP LEARNING</span></div></section>
+      <section className="ev-disciplines ev-section" id="courses">
+        <div className="ev-section-top"><div><p className="ev-kicker"><span>02</span> THE COURSE COLLECTION</p><h2>Find your<br /><em>field of thought.</em></h2></div><div className="ev-section-aside"><p>Great learning begins with a question. Follow yours across a growing collection of university subjects.</p><Link href="/courses">VIEW ALL {courseCount} COURSES <Arrow /></Link></div></div>
+        <div className="ev-course-gallery">{featuredCourses.slice(0, 4).map((course, index) => <Link className={index % 2 === 0 ? "ev-course-tile" : "ev-course-tile ev-course-offset"} href="/courses" key={course.id}><div className="ev-course-photo"><Image src={course.image} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" /></div><div className="ev-course-meta"><span>0{index + 1} / {course.facultyLabel}</span><span>EXPLORE ↗</span></div><h3>{course.title}</h3><p>{course.discipline}</p></Link>)}</div>
+        <div className="ev-catalogue-note"><span>THE CATALOGUE IS A STARTING POINT.</span><b>There is always more to discover.</b><Link href="/courses">Browse every course <Arrow /></Link></div>
+      </section>
+      <section className="ev-practice"><div className="ev-practice-inner"><div className="ev-practice-number">03 <span>THE EXAMINATION ROOM</span></div><div className="ev-practice-copy"><p className="ev-kicker ev-kicker-light">THINK IT THROUGH. TEST WHAT YOU KNOW.</p><h2>Understanding<br />is built through<br /><em>practice.</em></h2><p>Create AI-generated quizzes and timed tests across the course catalogue. Work through questions, submit your answers, and review explanations as you grow in confidence.</p><Link className="ev-button ev-button-cream" href="/practice">Enter the examination room <Arrow /></Link></div><div className="ev-practice-card"><div className="ev-card-rule"><span>EDUVANTA / PRACTICE</span><span>001</span></div><div className="ev-card-symbol">Q.</div><p>LEARNING NOTE</p><h3>Curiosity starts the process. Practice makes understanding stronger.</h3><div className="ev-card-bottom"><span>QUIZZES · TIMED TESTS</span><span>↗</span></div></div></div></section>
+      <section className="ev-membership ev-section"><div className="ev-membership-mark">EV<span>+</span></div><div className="ev-membership-copy"><p className="ev-kicker"><span>04</span> THE NEXT CHAPTER</p><h2>Make room for<br /><em>more possibility.</em></h2><p>Take a closer look at EduVanta Premium and the additional learning tools available to members.</p><Link className="ev-button ev-button-burgundy" href="/membership">Discover membership <Arrow /></Link></div><div className="ev-membership-detail"><span>THE PREMIUM EXPERIENCE</span><ul><li>Advanced university courses</li><li>More AI study support</li><li>Unlimited quizzes and practice tests</li></ul><small>Explore the membership page for current plan details.</small></div></section>
+      <section className="ev-manifesto"><div className="ev-manifesto-label">05 / OUR CONVICTION</div><div><p>Education is not simply the collection of answers. It is the courage to ask better questions.</p><Link href="/about">READ OUR STORY <Arrow /></Link></div><div className="ev-manifesto-seal">E<span>V</span></div></section>
+    </main><SiteFooter /></div>;
 }

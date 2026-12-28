@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "EduVanta",
-  description: "Learn.Grow.Excel",
+  description: "EduVanta is a considered digital learning space for exploring university subjects, building understanding and practising with purpose.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

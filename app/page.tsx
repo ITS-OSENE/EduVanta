@@ -9,9 +9,9 @@ const courseCount = courseCatalog.length;
 const areaCount = new Set(courseCatalog.map((course) => course.facultyLabel)).size;
 
 export const metadata: Metadata = {
-  title: "EduVanta | University learning, made clearer",
+  title: "EduVanta | A more thoughtful way to learn",
   description:
-    "Explore university courses, get help with challenging topics, and build confidence with AI-powered practice on EduVanta.",
+    "Explore university subjects, strengthen your understanding, and practise with purpose on EduVanta.",
 };
 
 function ArrowIcon() {
@@ -39,12 +39,12 @@ export default function Home() {
         <section className="home-hero section-wrap" aria-labelledby="home-title">
           <div className="home-hero-copy">
             <p className="eyebrow">
-              <span className="eyebrow-dot" /> A STUDY SPACE FOR UNIVERSITY STUDENTS
+              <span className="eyebrow-dot" /> THE DIGITAL STUDY HALL
             </p>
             <h1 id="home-title">
-              Big ideas.
+              A more thoughtful
               <br />
-              <span>Clearer steps.</span>
+              <span>way to learn.</span>
             </h1>
             <p className="home-hero-description">
               Explore university subjects, get help when a topic feels tricky,
@@ -55,11 +55,11 @@ export default function Home() {
                 Explore courses <ArrowIcon />
               </Link>
               <Link className="home-text-link" href="/practice">
-                Try a practice quiz <span aria-hidden="true">↗</span>
+                Explore practice <span aria-hidden="true">↗</span>
               </Link>
             </div>
             <p className="home-hero-footnote">
-              Start anywhere. Learn at your own pace.
+              Thoughtful study. One step at a time.
             </p>
           </div>
 
@@ -75,15 +75,15 @@ export default function Home() {
               />
               <div className="home-hero-photo-shade" />
               <div className="home-hero-photo-copy">
-                <span>YOUR NEXT BIG IDEA</span>
-                <strong>Start with a subject that sparks your curiosity.</strong>
+                <span>THE EDUVANTA APPROACH</span>
+                <strong>Explore a subject. Ask better questions. Keep progressing.</strong>
               </div>
             </div>
             <div className="home-hero-note">
               <span className="home-hero-note-mark" aria-hidden="true">✦</span>
               <span>
-                <strong>Made for real study</strong>
-                <small>Courses, AI help, and practice</small>
+                <strong>Study with intention</strong>
+                <small>Courses, guided support and practice</small>
               </span>
             </div>
             <div className="home-hero-count">
@@ -111,8 +111,8 @@ export default function Home() {
         <section className="home-courses section-wrap" id="courses" aria-labelledby="courses-title">
           <div className="home-section-heading">
             <div>
-              <p className="eyebrow">FIND YOUR FOCUS</p>
-              <h2 id="courses-title">What do you want to <span>understand?</span></h2>
+              <p className="eyebrow">THE COURSE CATALOGUE</p>
+              <h2 id="courses-title">Choose a discipline. <span>Deepen your understanding.</span></h2>
             </div>
             <p>
               Browse university subjects across science, health, business,
@@ -155,9 +155,9 @@ export default function Home() {
         <section className="home-practice-section" id="practice" aria-labelledby="practice-title">
           <div className="home-practice-inner section-wrap">
             <div className="home-practice-copy">
-              <p className="eyebrow">PRACTICE THAT STICKS</p>
+              <p className="eyebrow">THE EXAMINATION ROOM</p>
               <h2 id="practice-title">
-                Turn what you study into what you <span>know.</span>
+                Build confidence through <span>deliberate practice.</span>
               </h2>
               <p>
                 Create an AI-generated quiz or timed test for any course.
@@ -190,8 +190,8 @@ export default function Home() {
         <section className="home-membership-section section-wrap" aria-labelledby="membership-title">
           <div className="home-membership-card">
             <div className="home-membership-copy">
-              <p className="eyebrow">A LITTLE MORE ROOM TO GROW</p>
-              <h2 id="membership-title">Make more of your study time.</h2>
+              <p className="eyebrow">FOR LEARNERS READY TO GO FURTHER</p>
+              <h2 id="membership-title">A more expansive study experience.</h2>
               <p>
                 EduVanta Premium brings extra learning tools together in one
                 monthly membership for students ready to go further.
@@ -210,8 +210,8 @@ export default function Home() {
 
         <section className="home-about section-wrap" id="about-us" aria-labelledby="about-title">
           <div>
-            <p className="eyebrow">ABOUT EDUVANTA</p>
-            <h2 id="about-title">Every learner has a next step.</h2>
+            <p className="eyebrow">OUR ACADEMIC APPROACH</p>
+            <h2 id="about-title">Learning deserves care, clarity and curiosity.</h2>
           </div>
           <div className="home-about-details">
             <p>
@@ -220,7 +220,7 @@ export default function Home() {
               question at a time.
             </p>
             <Link className="home-about-link" href="/about">
-              Get to know us <ArrowIcon />
+              Discover our approach <ArrowIcon />
             </Link>
           </div>
         </section>

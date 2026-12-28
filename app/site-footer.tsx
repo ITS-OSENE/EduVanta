@@ -4,25 +4,28 @@ import graduation from "../graduation.png";
 
 const footerSections = [
   {
-    title: "Explore",
-    label: "Explore EduVanta",
+    title: "Discover",
+    label: "Discover EduVanta",
     links: [
-      { href: "/courses", label: "Courses" },
-      { href: "/practice", label: "Quizzes and tests" },
-      { href: "/membership", label: "Membership" },
+      { href: "/courses", label: "Course catalogue" },
+      { href: "/membership", label: "Premium membership" },
     ],
   },
   {
-    title: "More",
-    label: "More about EduVanta",
+    title: "Your study",
+    label: "Your study space",
     links: [
-      { href: "/about", label: "About us" },
+      { href: "/practice", label: "Practice and tests" },
+      { href: "/account", label: "Student account" },
       { href: "/login", label: "Sign in" },
-      {
-        href: "https://github.com/ITS-OSENE/EduVanta",
-        label: "GitHub repository",
-        external: true,
-      },
+    ],
+  },
+  {
+    title: "EduVanta",
+    label: "About EduVanta",
+    links: [
+      { href: "/about", label: "Our approach" },
+      { href: "/#top", label: "Back to homepage" },
     ],
   },
 ];
@@ -36,8 +39,8 @@ export default function SiteFooter() {
             <Image
               src={graduation}
               alt=""
-              width={38}
-              height={38}
+              width={42}
+              height={42}
               className="brand-mark"
             />
             <span>
@@ -45,7 +48,11 @@ export default function SiteFooter() {
               <span className="brand-period">.</span>
             </span>
           </Link>
-          <p>Clearer concepts. Confident learning.</p>
+          <p className="footer-tagline">LEARN. GROW. EXCEL.</p>
+          <p>
+            A considered space for university learning. Explore new subjects,
+            strengthen your understanding, and make every study session count.
+          </p>
         </div>
         {footerSections.map((section) => (
           <nav
@@ -57,13 +64,7 @@ export default function SiteFooter() {
             <ul>
               {section.links.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noreferrer" : undefined}
-                  >
-                    {link.label}
-                  </Link>
+                  <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -71,8 +72,10 @@ export default function SiteFooter() {
         ))}
       </div>
       <div className="footer-bottom">
-        <span className="footer-copyright">© EduVanta</span>
-        <span>Learn something wonderful.</span>
+        <span className="footer-copyright">
+          © 2026 EduVanta. All rights reserved.
+        </span>
+        <span>Learn. Grow. Excel.</span>
       </div>
     </footer>
   );

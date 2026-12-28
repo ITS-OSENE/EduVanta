@@ -6,9 +6,9 @@ import SiteHeader from "../site-header";
 import PracticeQuiz from "./practice-quiz";
 
 export const metadata: Metadata = {
-  title: "Quizzes and Tests | EduVanta",
+  title: "Assessment Studio | EduVanta",
   description:
-    "Practice university subjects with AI-generated quizzes and timed tests across the EduVanta course catalog.",
+    "Build self-paced quizzes, timed tests, and full examinations across the EduVanta course catalog.",
 };
 
 export default function PracticePage() {
@@ -26,7 +26,7 @@ export default function PracticePage() {
             <span>Know it.</span>
           </h1>
           <p>
-            Build a quiz or take a timed test for any university course.
+            Choose a self-paced quiz, a timed test, or a full examination for any university course.
             Questions are generated from general subject knowledge.
           </p>
         </section>

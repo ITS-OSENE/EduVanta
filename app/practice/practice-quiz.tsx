@@ -5,7 +5,7 @@ import type { Course } from "../courses/data";
 import { isRecord } from "../lib/openai-response";
 import { isGeneratedQuiz, type QuizQuestion } from "./quiz-types";
 
-type QuizMode = "quiz" | "test";
+type QuizMode = "quiz" | "test" | "exam";
 type Difficulty = "beginner" | "intermediate" | "advanced";
 type QuizPhase = "setup" | "loading" | "active" | "results";
 
@@ -32,10 +32,11 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [remainingSeconds, setRemainingSeconds] = useState(0);
   const [error, setError] = useState("");
+  const [generationProgress, setGenerationProgress] = useState({ completed: 0, total: 0 });
   const selectedCourse = courses.find((course) => course.id === courseId);
   const currentQuestion = quiz?.[questionIndex];
   const isTimedOut =
-    phase === "active" && mode === "test" && remainingSeconds === 0;
+    phase === "active" && mode !== "quiz" && remainingSeconds === 0;
   const showResults = phase === "results" || isTimedOut;
   const score =
     quiz?.reduce(
@@ -45,7 +46,7 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
     ) ?? 0;
 
   useEffect(() => {
-    if (phase !== "active" || mode !== "test" || remainingSeconds <= 0) return;
+    if (phase !== "active" || mode === "quiz" || remainingSeconds <= 0) return;
 
     const timer = window.setTimeout(() => {
       setRemainingSeconds((seconds) => Math.max(0, seconds - 1));
@@ -62,60 +63,55 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
       return;
     }
 
+    const totalBatches = Math.ceil(questionCount / 10);
+    const generatedQuestions: QuizQuestion[] = [];
     setError("");
+    setGenerationProgress({ completed: 0, total: totalBatches });
     setPhase("loading");
 
-    let response: Response;
     try {
-      response = await fetch("/api/generate-quiz", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ courseId, difficulty, mode, questionCount }),
-      });
-    } catch {
-      setError("Could not reach the quiz generator. Check your connection and try again.");
+      const concurrency = 3;
+      for (let batchStart = 0; batchStart < totalBatches; batchStart += concurrency) {
+        const batchNumbers = Array.from(
+          { length: Math.min(concurrency, totalBatches - batchStart) },
+          (_, offset) => batchStart + offset,
+        );
+        const batchResults = await Promise.all(batchNumbers.map(async (batchNumber) => {
+          const batchSize = Math.min(10, questionCount - batchNumber * 10);
+          const response = await fetch("/api/generate-quiz", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ courseId, difficulty, mode, questionCount: batchSize, batchNumber }),
+          });
+          let responseBody: unknown;
+          try { responseBody = await response.json(); }
+          catch { throw new Error("The question generator returned an unreadable response."); }
+          if (!response.ok) {
+            throw new Error(isRecord(responseBody) && typeof responseBody.error === "string"
+              ? responseBody.error : "A question batch could not be generated. Please try again.");
+          }
+          if (!isRecord(responseBody) || !isGeneratedQuiz(responseBody.quiz, batchSize)) {
+            throw new Error("The question generator returned an incomplete batch. Please try again.");
+          }
+          return responseBody.quiz.questions;
+        }));
+        batchResults.forEach((questions) => generatedQuestions.push(...questions));
+        setGenerationProgress({ completed: Math.min(batchStart + concurrency, totalBatches), total: totalBatches });
+      }    } catch (generationError) {
+      setError(generationError instanceof Error ? generationError.message
+        : "Could not generate the questions. Check your connection and try again.");
       setPhase("setup");
+      setGenerationProgress({ completed: 0, total: 0 });
       return;
     }
 
-    let responseBody: unknown;
-    try {
-      responseBody = await response.json();
-    } catch {
-      setError("The quiz generator returned an unreadable response. Please try again.");
-      setPhase("setup");
-      return;
-    }
-
-    if (!isRecord(responseBody)) {
-      setError("The quiz generator returned an invalid response. Please try again.");
-      setPhase("setup");
-      return;
-    }
-
-    if (!response.ok) {
-      setError(
-        typeof responseBody.error === "string"
-          ? responseBody.error
-          : "The quiz could not be generated. Please try again.",
-      );
-      setPhase("setup");
-      return;
-    }
-
-    if (!isGeneratedQuiz(responseBody.quiz, questionCount)) {
-      setError("The quiz generator returned incomplete questions. Please try again.");
-      setPhase("setup");
-      return;
-    }
-
-    setQuiz(responseBody.quiz.questions);
+    setQuiz(generatedQuestions);
     setAnswers(Array.from({ length: questionCount }, () => null));
     setQuestionIndex(0);
-    setRemainingSeconds(mode === "test" ? questionCount * 90 : 0);
+    setRemainingSeconds(mode === "quiz" ? 0 : questionCount * 90);
     setPhase("active");
+    setGenerationProgress({ completed: 0, total: 0 });
   }
-
   function selectAnswer(choiceIndex: number) {
     setAnswers((currentAnswers) => {
       const nextAnswers = [...currentAnswers];
@@ -140,7 +136,7 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
           <p className="eyebrow">SESSION COMPLETE</p>
           <h2>{score} <span>/ {quiz.length}</span></h2>
           <p>
-            {selectedCourse?.title} · {mode === "test" ? "Timed test" : "Practice quiz"}
+            {selectedCourse?.title} · {mode === "exam" ? "Full examination" : mode === "test" ? "Timed test" : "Practice quiz"}
           </p>
         </div>
         <div className="practice-review">
@@ -189,10 +185,10 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
       <div className="practice-runner">
         <div className="practice-runner-top">
           <div>
-            <p className="eyebrow">{mode === "test" ? "TIMED TEST" : "PRACTICE QUIZ"}</p>
+            <p className="eyebrow">{mode === "exam" ? "FULL EXAMINATION" : mode === "test" ? "TIMED TEST" : "PRACTICE QUIZ"}</p>
             <h2>{selectedCourse?.title}</h2>
           </div>
-          {mode === "test" && (
+          {mode !== "quiz" && (
             <div className="practice-timer" aria-label={`${formatTime(remainingSeconds)} remaining`}>
               <span aria-hidden="true">◷</span> {formatTime(remainingSeconds)}
             </div>
@@ -248,7 +244,7 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
               onClick={() => setPhase("results")}
               type="button"
             >
-              Finish {mode === "test" ? "test" : "quiz"}
+              Finish {mode === "exam" ? "examination" : mode === "test" ? "test" : "quiz"}
             </button>
           ) : (
             <button
@@ -260,7 +256,7 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
             </button>
           )}
         </div>
-        {mode === "test" && !isLastQuestion && (
+        {mode !== "quiz" && !isLastQuestion && (
           <button
             className="practice-finish-link"
             onClick={() => setPhase("results")}
@@ -322,11 +318,12 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
           Number of questions
           <select
             id="practice-question-count"
-            onChange={(event) => setQuestionCount(Number(event.target.value) === 10 ? 10 : 5)}
+            onChange={(event) => setQuestionCount(Number(event.target.value))}
             value={questionCount}
           >
-            <option value={5}>5 questions</option>
-            <option value={10}>10 questions</option>
+            {[5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 750, 1000].map((count) => (
+              <option key={count} value={count}>{count.toLocaleString()} questions</option>
+            ))}
           </select>
         </label>
       </div>
@@ -352,13 +349,14 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
             <span className="practice-mode-icon" aria-hidden="true">◷</span>
             <span>
               <strong>Timed test</strong>
-              <small>
-                {Math.floor((questionCount * 90) / 60)} min
-                {(questionCount * 90) % 60 > 0 ? ` ${(questionCount * 90) % 60} sec` : ""}
-                {" · 90 sec per question"}
-              </small>
+              <small>90 seconds per question</small>
             </span>
             <span className="practice-mode-check" aria-hidden="true">{mode === "test" ? "✓" : ""}</span>
+          </button>
+          <button aria-pressed={mode === "exam"} className={`practice-mode-card${mode === "exam" ? " is-selected" : ""}`} onClick={() => setMode("exam")} type="button">
+            <span className="practice-mode-icon" aria-hidden="true">▤</span>
+            <span><strong>Full examination</strong><small>Formal timed exam · review after submission</small></span>
+            <span className="practice-mode-check" aria-hidden="true">{mode === "exam" ? "✓" : ""}</span>
           </button>
         </div>
       </fieldset>
@@ -370,7 +368,7 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
       >
         {phase === "loading"
           ? "Generating questions…"
-          : <>Generate {mode === "test" ? "test" : "quiz"} <span aria-hidden="true">→</span></>}
+          : <>Generate {mode === "exam" ? "examination" : mode === "test" ? "test" : "quiz"} <span aria-hidden="true">→</span></>}
       </button>
       <p className="practice-disclaimer">
         AI-generated from general subject knowledge. Questions may not match your university’s specific syllabus.
@@ -379,7 +377,8 @@ export default function PracticeQuiz({ courses }: { courses: Course[] }) {
         <div className="practice-loading-overlay" role="status" aria-live="polite">
           <span className="practice-spinner" aria-hidden="true" />
           <strong>Preparing your questions</strong>
-          <span>This can take a few seconds.</span>
+          <span>{generationProgress.total > 1 ? `Generating batch ${generationProgress.completed + 1} of ${generationProgress.total} · ${Math.round((generationProgress.completed / generationProgress.total) * 100)}% complete` : "Preparing your questions. This can take a few seconds."}</span>
+          {generationProgress.total > 1 && <div className="practice-generation-track" aria-label="Question generation progress"><span style={{ width: `${(generationProgress.completed / generationProgress.total) * 100}%` }} /></div>}
         </div>
       )}
     </form>

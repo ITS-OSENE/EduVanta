@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import SiteFooter from "./site-footer";
 import SiteHeader from "./site-header";
 
@@ -7,7 +8,7 @@ type LegalPageProps = {
   title: string;
   intro: string;
   updated: string;
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 export default function LegalPage({ eyebrow, title, intro, updated, children }: LegalPageProps) {

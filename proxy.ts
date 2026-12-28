@@ -12,6 +12,6 @@ export const proxy = auth((request) => {
 
 export const config = {
   matcher: [
-    "/((?!about(?:/|$)|login(?:/|$)|api/auth(?:/|$)|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|css|js)$).*)",
+    "/((?!_not-found(?:/|$)|about(?:/|$)|login(?:/|$)|api/auth(?:/|$)|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|css|js)$).*)",
   ],
 };

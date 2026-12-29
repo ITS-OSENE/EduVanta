@@ -51,6 +51,14 @@ const guides: Record<string, StudyGuide> = {
     revision:["Compare two major theories of development.","Explain the interaction between heredity and environment.","Describe key developmental tasks in adolescence.","Discuss why development should be understood across the lifespan."],
     keyTerms:["Lifespan development","Attachment","Cognition","Socialisation","Temperament","Adolescence","Developmental milestone","Longitudinal study"],
   },
+  "cultural-care-in-nursing": {
+    introduction:"Cultural Care in Nursing explores how culture, identity, family, language, beliefs and social context influence a person's understanding of health and care. It prepares students to provide respectful, person-centred nursing without stereotyping individuals or assuming that everyone from a community shares the same beliefs.",
+    learningOutcomes:["Explain culture, cultural identity, health beliefs and cultural safety.","Discuss how language, religion, family structure, migration and social conditions can influence health experiences.","Use respectful questions and shared decision-making to understand an individual's preferences.","Recognise bias, power differences and barriers to equitable care."],
+    topics:[{title:"Culture and health",notes:["Culture as a changing set of shared meanings, practices and values; individuals may relate to culture in different ways.","How culture interacts with socioeconomic conditions, environment, education and access to services.","Avoiding assumptions and treating each person as an individual."]},{title:"Communication across difference",notes:["Plain-language communication, interpreters and checking understanding.","Respectful discussion of food, family involvement, modesty, spiritual practices and care preferences.","Confidentiality, consent and the person's right to make decisions."]},{title:"Cultural safety and humility",notes:["Self-reflection on personal assumptions, bias and professional power.","Distinguishing cultural awareness, competence, humility and safety.","Responding to discrimination and supporting equitable care."]},{title:"Family, community and traditional health practices",notes:["Understanding family and community roles without assuming who makes decisions.","Discussing traditional practices respectfully and considering safety with qualified supervisors.","Partnership with community resources and appropriate referral."]}],
+    practical:{title:"Illustrative learning case: asking about care preferences",scenario:"A fictional patient says that a family practice and a dietary preference are important to them during a hospital stay. Students practise asking open, non-judgemental questions, confirming the patient's own wishes, documenting preferences appropriately and discussing feasible adjustments with the supervising team.",questions:["Which open questions help understand the patient's preferences?","How can the student avoid making assumptions based on identity?","When might an interpreter or cultural liaison be helpful?","How should preferences be documented and discussed with the care team?"]},
+    revision:["Define cultural safety and cultural humility.","Explain how language barriers can affect care.","Discuss the difference between a cultural generalisation and an individual preference.","Describe ways to reduce bias in professional practice."],
+    keyTerms:["Cultural safety","Cultural humility","Health belief","Person-centred care","Interpreter","Health equity","Implicit bias","Shared decision-making"],
+  },
   "nursing-ethics-and-jurisprudence": {
     introduction:"Nursing Ethics and Jurisprudence examines the moral principles, professional standards and legal responsibilities that guide nursing practice. It focuses on patient rights, consent, confidentiality, accountability, professional boundaries and safe decision-making.",
     learningOutcomes:["Explain core ethical principles used in professional nursing.","Discuss consent, confidentiality, privacy and patient rights.","Identify professional accountability, negligence and scope-of-practice issues.","Use a structured ethical reasoning approach in classroom cases."],
@@ -70,7 +78,8 @@ const guides: Record<string, StudyGuide> = {
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export function getStudyGuide(title: string, faculty: string, discipline: string): StudyGuide {
-  const exact = guides[slugify(title)];
+  const normalizedSlug = slugify(title).replace(/-(i|ii|iii|iv|1|2|3|4)$/i, "");
+  const exact = guides[normalizedSlug] ?? guides[slugify(title)];
   if (exact) return exact;
   const focus: Record<string, string[]> = {
     "STEM":["Foundational principles and terminology","Core models, laws and frameworks","Methods, tools and analytical techniques","Data interpretation and problem-solving","Applied design, laboratory or field work","Current developments and professional practice"],

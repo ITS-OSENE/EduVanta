@@ -59,6 +59,7 @@ export default function MobileMenu({
   async function handleInstall() {
     if (isInstalled) {
       setInstallMessage("EduVanta is already installed on this phone.");
+      setOpen(false);
       return;
     }
 
@@ -69,8 +70,9 @@ export default function MobileMenu({
         setInstallMessage(
           choice.outcome === "accepted"
             ? "Follow your phone's confirmation to finish installing EduVanta."
-            : "Installation was cancelled. You can try again from this menu."
+            : "Installation was cancelled. You can try again from your browser menu."
         );
+        setOpen(false);
       } catch {
         setInstallMessage("Use your browser's menu and choose Install app or Add to Home Screen.");
       } finally {
@@ -86,14 +88,15 @@ export default function MobileMenu({
     const isAndroid = /Android/i.test(agent);
 
     if (isIOS) {
-      setInstallMessage("On this iPhone or iPad: tap the Share icon in your browser, choose Add to Home Screen, then tap Add. If you are using Chrome, open the Share menu first.");
+      setInstallMessage("On iPhone or iPad: open Safari's Share menu, choose Add to Home Screen, then tap Add.");
     } else if (isSamsungBrowser) {
-      setInstallMessage("In Samsung Internet, tap the Menu (☰) button, choose Add page to, then select Home screen.");
+      setInstallMessage("In Samsung Internet, open the browser menu, choose Add page to, then select Home screen.");
     } else if (isAndroid) {
-      setInstallMessage("In Chrome, tap ⋮ at the top-right and choose Install app. If that is not shown, choose Add to Home screen. In another Android browser, open its menu and look for Install or Add to Home screen.");
+      setInstallMessage("In Chrome, open ⋮ and choose Install app. If unavailable, choose Add to Home screen.");
     } else {
-      setInstallMessage("Open your browser's menu and choose Install app or Add to Home Screen, if your browser offers it.");
+      setInstallMessage("Open your browser's menu and look for Install app or Add to Home Screen. EduVanta installs from the browser; it does not download as an APK.");
     }
+    setOpen(false);
   }
 
   return (
@@ -139,10 +142,10 @@ export default function MobileMenu({
             </span>
             <span aria-hidden="true">↓</span>
           </button>
-          {installMessage && <p role="status" aria-live="polite" className="mx-1 rounded-lg border border-[#e6d7c2] bg-[#fffaf5] px-3 py-3 text-xs leading-relaxed text-[#4b2834] shadow-sm">{installMessage}</p>}
           <p className="mobile-menu-footnote">Learn. Grow. Excel.</p>
         </nav>
       )}
+      {installMessage && <p role="status" aria-live="polite" className="mobile-menu-install-status">{installMessage}</p>}
     </div>
   );
 }

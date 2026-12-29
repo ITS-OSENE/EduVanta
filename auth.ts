@@ -4,8 +4,40 @@ import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { database } from "./app/lib/database";
 import { authSchema } from "./app/lib/auth-schema";
 
+const ADMIN_EMAIL = "eduvanta03@gmail.com";
+const ADMIN_SESSION_MAX_AGE = 90 * 24 * 60 * 60;
+const STUDENT_SESSION_MAX_AGE = 30 * 24 * 60 * 60;
+
+const drizzleAdapter = DrizzleAdapter(database, authSchema);
+
+// Keep the normal 30-day student session while giving the one verified
+// administrator a 90-day rolling session. The email is checked server-side
+// against the database user; a typed email address alone grants no access.
+const adapter = {
+  ...drizzleAdapter,
+  async createSession(data: { sessionToken: string; userId: string; expires: Date }) {
+    const user = await drizzleAdapter.getUser?.(data.userId);
+    const isAdmin = user?.email?.trim().toLowerCase() === ADMIN_EMAIL;
+    const maxAge = isAdmin ? ADMIN_SESSION_MAX_AGE : STUDENT_SESSION_MAX_AGE;
+    return drizzleAdapter.createSession!({
+      ...data,
+      expires: new Date(Date.now() + maxAge * 1000),
+    });
+  },
+  async updateSession(data: { sessionToken: string; expires?: Date; userId?: string }) {
+    const current = await drizzleAdapter.getSessionAndUser?.(data.sessionToken);
+    if (!current) return drizzleAdapter.updateSession!(data);
+    const isAdmin = current.user.email?.trim().toLowerCase() === ADMIN_EMAIL;
+    const maxAge = isAdmin ? ADMIN_SESSION_MAX_AGE : STUDENT_SESSION_MAX_AGE;
+    return drizzleAdapter.updateSession!({
+      ...data,
+      expires: new Date(Date.now() + maxAge * 1000),
+    });
+  },
+};
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  adapter: DrizzleAdapter(database, authSchema),
+  adapter,
   providers: [
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID ?? "",
@@ -17,6 +49,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   session: {
     strategy: "database",
+    // The adapter above enforces the shorter student expiry and longer
+    // administrator expiry independently.
+    maxAge: ADMIN_SESSION_MAX_AGE,
+    updateAge: 24 * 60 * 60,
   },
   callbacks: {
     // Auth.js does not expose the database user ID on the default session.

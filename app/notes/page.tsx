@@ -36,7 +36,7 @@ export default async function NotesPage() {
 
   return (
     <>
-      <SiteHeader activePage="notes" />
+      <SiteHeader activePage="courses" />
       <NotesWorkspace initialNotes={initialNotes} />
       <section className="notes-bottom-link"><Link href="/courses">← Return to the course catalogue</Link></section>
       <SiteFooter />

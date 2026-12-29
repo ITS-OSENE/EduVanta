@@ -1,7 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 import { NextResponse } from "next/server";
 
-export const dynamic = "force-dynamic";
+export const instant = false;
 
 type Theme = "normal" | "christmas" | "easter" | "new-year" | "halloween" | "ramadan" | "eid";
 const validThemes: Theme[] = ["normal", "christmas", "easter", "new-year", "halloween", "ramadan", "eid"];

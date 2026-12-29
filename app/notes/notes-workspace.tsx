@@ -29,7 +29,7 @@ function strokePath(stroke: Stroke) {
 
 export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] }) {
   const [notes, setNotes] = useState(initialNotes);
-  const [selectedId, setSelectedId] = useState(initialNotes[0]?.id ?? null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialNotes[0]?.id ?? null);
   const [title, setTitle] = useState(initialNotes[0]?.title ?? "");
   const [content, setContent] = useState(initialNotes[0]?.content ?? "");
   const [strokes, setStrokes] = useState<Stroke[]>(readStrokes(initialNotes[0]?.drawing ?? "[]"));

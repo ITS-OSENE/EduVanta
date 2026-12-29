@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import SiteHeader from "../../site-header";
 import SiteFooter from "../../site-footer";
@@ -53,6 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function CourseLearningGuidePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ programme?: string; level?: string }> }) {
+  await connection();
   const { courseSlug } = await params;
   const query = await searchParams;
   const course = findCourse(courseSlug);

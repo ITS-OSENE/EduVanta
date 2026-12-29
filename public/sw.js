@@ -1,6 +1,6 @@
-const CACHE_NAME = "eduvanta-shell-v2";
+const CACHE_NAME = "eduvanta-shell-v3";
 const OFFLINE_URL = "/offline.html";
-const SHELL_ASSETS = [OFFLINE_URL, "/manifest.json", "/icon.svg"];
+const SHELL_ASSETS = [OFFLINE_URL, "/manifest.json", "/icon.svg", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

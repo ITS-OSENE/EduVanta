@@ -5,9 +5,9 @@ import Link from "next/link";
 import type { Course } from "./data";
 import { programmeCurricula, programmeDurationByTitle } from "./curriculum-data";
 
-export default function CourseOutlines({ course, onClose }: { course: Course; onClose: () => void }) {
+export default function CourseOutlines({ course, countryCode, countryName, onClose }: { course: Course; countryCode: string; countryName: string; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const curriculum = programmeCurricula[course.title];
+  const curriculum = countryCode === "NG" ? programmeCurricula[course.title] : undefined;
   const [activeLevel, setActiveLevel] = useState(curriculum?.levels[0]?.level ?? 100);
   const selectedLevel = curriculum?.levels.find((item) => item.level === activeLevel);
 
@@ -23,10 +23,10 @@ export default function CourseOutlines({ course, onClose }: { course: Course; on
       aria-labelledby="course-outline-title">
       <div className="course-outline-panel curriculum-panel">
         <div className="course-outline-topline">
-          <span>EDUVANTA / PROGRAMME CATALOGUE</span>
+          <span>EDUVANTA / {countryName.toUpperCase()} PROGRAMME CATALOGUE</span>
           <button className="course-outline-close" onClick={onClose} type="button" aria-label="Close curriculum">×</button>
         </div>
-        <p className="course-outline-kicker">UNDERGRADUATE PROGRAMME · {course.facultyLabel}</p>
+        <p className="course-outline-kicker">{countryName.toUpperCase()} · UNDERGRADUATE PROGRAMME · {course.facultyLabel}</p>
         <h2 id="course-outline-title">{course.title}</h2>
         <div className="curriculum-award-row">
           <span>{curriculum?.award ?? "Undergraduate degree"}</span>

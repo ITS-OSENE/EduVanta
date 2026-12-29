@@ -12,7 +12,7 @@ type Note = {
 };
 
 type Point = { x: number; y: number };
-type DrawTool = "pen" | "eraser" | "highlighter" | "paint";
+type DrawTool = "pen" | "eraser" | "highlighter" | "paint" | "scroll";
 type Stroke = {
   points: Point[];
   tool: DrawTool;
@@ -317,7 +317,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
   }
 
   function startDrawing(event: React.PointerEvent<HTMLDivElement>) {
-    if (mode !== "draw" || (event.pointerType === "mouse" && event.button !== 0)) return;
+    if (mode !== "draw" || tool === "scroll" || (event.pointerType === "mouse" && event.button !== 0)) return;
     event.preventDefault();
     activeStroke.current = true;
     activePointerId.current = event.pointerId;
@@ -421,6 +421,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
                     <button type="button" className={tool === "eraser" ? "active" : ""} onClick={() => setTool("eraser")}>Eraser</button>
                     <button type="button" className={tool === "highlighter" ? "active" : ""} onClick={() => setTool("highlighter")}>Highlighter</button>
                     <button type="button" className={tool === "paint" ? "active" : ""} onClick={() => setTool("paint")}>Paint</button>
+                    <button type="button" className={tool === "scroll" ? "active" : ""} onClick={() => setTool("scroll")}>Scroll</button>
                   </div>
                   <div className="notes-colour-tools" aria-label="Ink colour">
                     {inkColours.map((colour) => <button key={colour} type="button" className={inkColour === colour ? "selected" : ""} style={{ backgroundColor: colour }} onClick={() => setInkColour(colour)} aria-label={"Choose colour " + colour} title={"Choose colour " + colour} />)}
@@ -431,11 +432,12 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
                   <button type="button" className="notes-clear-button" onClick={() => setStrokes([])}>Clear drawing</button>
                 </div>
 
-                <p className="notes-drawing-hint">Draw with your mouse, finger or stylus. Scroll inside the paper to move down the page. The pale guide stays underneath your writing.</p>
+                <p className="notes-drawing-hint">Choose Scroll to move the paper with your finger, or choose a drawing tool to write. The pale guide stays underneath your writing.</p>
                 <div
                   className="notes-drawing-surface"
                   role="application"
                   aria-label="Scrollable handwriting and drawing page"
+                  style={{ touchAction: tool === "scroll" ? "pan-y" : "none", cursor: tool === "scroll" ? "grab" : "crosshair" }}
                   onPointerDown={startDrawing}
                   onPointerMove={continueDrawing}
                   onPointerUp={stopDrawing}

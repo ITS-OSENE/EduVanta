@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import type { Course } from "./data";
-import { programmeCurricula, programmeDurationByTitle } from "./curriculum-data";
+import { getProgrammeCurriculum, programmeCurricula, programmeDurationByTitle } from "./curriculum-data";
 
 export default function CourseOutlines({ course, onClose }: { course: Course; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const curriculum = programmeCurricula[course.title];
+  const curriculum = getProgrammeCurriculum(course.title, course.facultyLabel, course.discipline);
+  const isVerifiedCurriculum = Boolean(programmeCurricula[course.title]);
   const [activeLevel, setActiveLevel] = useState(curriculum?.levels[0]?.level ?? 100);
   const selectedLevel = curriculum?.levels.find((item) => item.level === activeLevel);
 
@@ -52,11 +54,13 @@ export default function CourseOutlines({ course, onClose }: { course: Course; on
                 {selectedLevel.note && <p className="curriculum-level-note">{selectedLevel.note}</p>}
                 <div className="curriculum-course-list">
                   {selectedLevel.courses.map((item, index) => (
-                    <article className="curriculum-course-row" key={item.code ? item.code + item.title : item.title}>
+                    <Link className="curriculum-course-row curriculum-course-link" key={item.code ? item.code + item.title : item.title}
+                      href={"/courses/study/" + item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "?level=" + selectedLevel.level + "&programme=" + encodeURIComponent(course.title)}>
                       <span className="curriculum-course-index">{String(index + 1).padStart(2, "0")}</span>
                       <div className="curriculum-course-name"><strong>{item.title}</strong>{item.code && <span>{item.code}</span>}</div>
                       {item.units !== undefined && <span className="curriculum-course-units">{item.units} {item.units === 1 ? "unit" : "units"}</span>}
-                    </article>
+                      <span className="curriculum-course-open" aria-hidden="true">↗</span>
+                    </Link>
                   ))}
                 </div>
               </section>
@@ -68,7 +72,7 @@ export default function CourseOutlines({ course, onClose }: { course: Course; on
                 <div className="curriculum-elective-tags">{curriculum.electives.map((item) => <span key={item}>{item}</span>)}</div>
               </section>
             )}
-            <p className="course-outline-disclaimer">Reference: {curriculum.source}. This is the NUC core curriculum structure, not a guaranteed semester registration sheet. NUC provides minimum core requirements; each university adds its own courses and may arrange semesters differently.</p>
+            <p className="course-outline-disclaimer">{isVerifiedCurriculum ? "Reference: " + curriculum.source + ". This is a core curriculum reference, not a guaranteed semester registration sheet. Each university may add courses and arrange semesters differently." : "Indicative study map: " + curriculum.source + ". The course titles are a subject-area guide, not an official university-approved registration list. Exact course names, codes, level placement and duration must be confirmed against the student's university handbook."} Select any course above to open its learning guide, notes and practical illustrations.</p>
           </>
         ) : (
           <section className="curriculum-not-yet">

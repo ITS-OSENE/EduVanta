@@ -10,9 +10,9 @@
   "theme_color": "#2688f7",
   "icons": [
     {
-      "src": "/graduation.png",
+      "src": "/api/app-icon",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]

@@ -6760,3 +6760,57 @@ h1, h2, h3 {
 .curriculum-not-yet a{display:inline-block;margin-top:9px;color:#641e32;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .curriculum-card-action{width:100%;min-height:66px}
 @media(max-width:520px){.curriculum-course-row{grid-template-columns:23px minmax(0,1fr);gap:8px}.curriculum-course-units{grid-column:2}.curriculum-level-tab{padding:9px 11px}.curriculum-level-heading h3{font-size:22px}}
+
+/* Individual EduVanta course study room */
+.curriculum-course-link{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto 16px;align-items:center;gap:12px;color:inherit;text-decoration:none;transition:background .16s ease,padding .16s ease}
+.curriculum-course-link:hover,.curriculum-course-link:focus-visible{background:rgba(197,161,90,.12);padding-left:10px;padding-right:10px;outline:none}
+.curriculum-course-open{color:#a17d42;font-size:15px;opacity:.75}
+.study-guide-page{min-height:70vh;padding:24px 0 88px;background:#f5efe3;color:#292323}
+.study-guide-shell{width:min(1160px,calc(100% - 48px));margin:0 auto}
+.study-guide-breadcrumb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#88786e;font-size:11px;padding:12px 0 24px}
+.study-guide-breadcrumb a{color:#641e32;font-weight:700}
+.study-guide-hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,62px);background:#641e32;color:#fff8ee;border-bottom:4px solid #c5a15a}
+.study-guide-hero:after{content:"E";position:absolute;right:5%;top:-48px;color:rgba(255,248,238,.055);font-family:Georgia,serif;font-size:clamp(180px,30vw,360px);line-height:1;pointer-events:none}
+.study-guide-kicker,.study-guide-section-label{margin:0 0 14px;color:#d7bb81;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.study-guide-level{display:inline-flex;padding:7px 10px;border:1px solid rgba(255,248,238,.32);color:#f1dcae;font-size:10px;font-weight:800;letter-spacing:.1em}
+.study-guide-hero h1{position:relative;z-index:1;max-width:780px;margin:20px 0 14px;font-family:Georgia,serif;font-size:clamp(38px,6vw,66px);font-weight:500;line-height:1.02;letter-spacing:-.035em}
+.study-guide-hero>p:not(.study-guide-kicker){position:relative;z-index:1;max-width:760px;color:rgba(255,248,238,.82);font-size:14px;line-height:1.85}
+.study-guide-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:25px;padding-top:16px;border-top:1px solid rgba(255,248,238,.22);color:#f0d8a4;font-size:9px;font-weight:800;letter-spacing:.13em}
+.study-guide-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:start;padding-top:42px}
+.study-guide-sidebar{position:sticky;top:24px;display:flex;flex-direction:column;gap:13px;padding:18px 16px;border:1px solid #e2d5c1;background:rgba(255,255,255,.3)}
+.study-guide-sidebar>span{margin-bottom:5px;color:#a17d42;font-size:9px;font-weight:800;letter-spacing:.16em}
+.study-guide-sidebar a{color:#66584f;font-size:11px;line-height:1.5}
+.study-guide-sidebar a:hover{color:#641e32;text-decoration:underline;text-underline-offset:3px}
+.study-guide-sidebar a:last-child{margin-top:10px;padding-top:13px;border-top:1px solid #e2d5c1;color:#641e32;font-weight:700}
+.study-guide-main{min-width:0}
+.study-guide-section{padding:0 0 34px;margin:0 0 34px;border-bottom:1px solid #dfd2bd;scroll-margin-top:28px}
+.study-guide-section h2{margin:0 0 10px;color:#641e32;font-family:Georgia,serif;font-size:clamp(27px,4vw,36px);font-weight:500;letter-spacing:-.025em}
+.study-guide-section-intro{margin:0 0 18px;color:#6d6058;font-size:13px;line-height:1.7}
+.study-guide-outcomes,.study-guide-revision{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.study-guide-outcomes li,.study-guide-revision li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid #e6dccb;color:#493e39;font-size:13px;line-height:1.7}
+.study-guide-outcomes li span,.study-guide-revision li span{color:#a17d42;font-size:10px;font-weight:800}
+.study-guide-topic-list{display:grid;gap:12px;margin-top:20px}
+.study-guide-topic{padding:20px 22px;border:1px solid #e3d7c5;background:rgba(255,255,255,.32)}
+.study-guide-topic-heading>span{color:#a17d42;font-size:9px;font-weight:800;letter-spacing:.14em}
+.study-guide-topic h3{margin:6px 0 12px;color:#641e32;font-family:Georgia,serif;font-size:20px;font-weight:500}
+.study-guide-topic ul{display:grid;gap:9px;margin:0;padding-left:18px;color:#5e534c;font-size:12px;line-height:1.75}
+.study-guide-practical{padding:24px;border:1px solid rgba(197,161,90,.65);background:rgba(197,161,90,.1)}
+.study-guide-practical h3{margin:12px 0;color:#641e32;font-family:Georgia,serif;font-size:22px;font-weight:500}
+.study-guide-practical>p:not(.study-guide-section-label){color:#5e534c;font-size:13px;line-height:1.8}
+.study-guide-practical h4{margin:20px 0 9px;color:#59443b;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.study-guide-practical ol{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.study-guide-practical li{display:grid;grid-template-columns:20px 1fr;gap:8px;color:#594f49;font-size:12px;line-height:1.65}
+.study-guide-practical li span{color:#a17d42;font-weight:800}
+.study-guide-terms{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.study-guide-terms span{padding:9px 12px;border:1px solid #dfd2bd;background:rgba(255,255,255,.28);color:#604e45;font-size:11px}
+.study-guide-disclaimer{margin:0 0 24px;padding:17px 20px;border-left:3px solid #c5a15a;background:rgba(255,255,255,.34)}
+.study-guide-disclaimer strong{color:#641e32;font-family:Georgia,serif;font-size:17px;font-weight:500}
+.study-guide-disclaimer p{margin:6px 0 0;color:#6a5d55;font-size:11px;line-height:1.7}
+.study-guide-back{display:inline-flex;padding:12px 16px;background:#641e32;color:#fff8ee;font-size:11px;font-weight:700}
+.study-guide-not-found{width:min(800px,calc(100% - 48px));margin:80px auto;padding:48px;border:1px solid #e2d5c1;background:rgba(255,255,255,.3)}
+.study-guide-not-found>span{color:#a17d42;font-size:9px;font-weight:800;letter-spacing:.16em}
+.study-guide-not-found h1{color:#641e32;font-family:Georgia,serif;font-size:38px;font-weight:500}
+.study-guide-not-found p{color:#6d6058;font-size:13px}
+.study-guide-not-found a{color:#641e32;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.study-guide-layout{grid-template-columns:1fr;gap:25px;padding-top:25px}.study-guide-sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.study-guide-sidebar>span{grid-column:1/-1}.study-guide-sidebar a:last-child{margin-top:0;padding-top:0;border-top:0}.study-guide-shell{width:min(100% - 28px,1160px)}.study-guide-hero{padding:28px 22px}.study-guide-topic{padding:17px}.study-guide-practical{padding:18px}}
+@media(max-width:520px){.curriculum-course-link{grid-template-columns:23px minmax(0,1fr) 14px;gap:8px}.curriculum-course-link .curriculum-course-units{grid-column:2}.curriculum-course-open{grid-column:3;grid-row:1}}

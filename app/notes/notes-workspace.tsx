@@ -41,6 +41,25 @@ const diagrams: Diagram[] = [
   { id: "building", title: "Building elevation", faculty: "Architecture & built environment", description: "Trace a simple building elevation, roofline, windows and entrance." },
   { id: "bar-chart", title: "Bar chart", faculty: "Business & social sciences", description: "Practise drawing and labelling a simple data chart." },
   { id: "globe", title: "Earth and equator", faculty: "Arts & humanities", description: "Trace a simplified globe, equator and meridians." },
+
+  { id: "skeleton", title: "Human skeleton", faculty: "Health sciences & medicine", description: "Trace the skull, spine, rib cage, pelvis and major limb bones." },
+  { id: "digestive", title: "Digestive system", faculty: "Health sciences & medicine", description: "Follow the oesophagus, stomach, liver and intestinal tract." },
+  { id: "kidney", title: "Kidney cross-section", faculty: "Health sciences & medicine", description: "Trace the kidney outline, central pelvis and branching structures." },
+  { id: "eye", title: "Human eye cross-section", faculty: "Health sciences & medicine", description: "Practise the main layers and structures shown in an eye cross-section." },
+  { id: "gear", title: "Gear and axle system", faculty: "Engineering", description: "Trace two meshing gears, their centres and the connected axle." },
+  { id: "beam", title: "Beam loading diagram", faculty: "Engineering", description: "Practise a simply supported beam with a distributed load and reactions." },
+  { id: "solar-panel", title: "Solar panel layout", faculty: "Engineering", description: "Trace a small photovoltaic panel array and its connections." },
+  { id: "network", title: "Computer network topology", faculty: "Computer & information sciences", description: "Trace a basic star network showing a central switch and connected devices." },
+  { id: "atom", title: "Atomic structure", faculty: "Natural & applied sciences", description: "Trace a simple atomic model with a nucleus and electron shells." },
+  { id: "water-cycle", title: "Water cycle", faculty: "Natural & applied sciences", description: "Follow evaporation, condensation, precipitation and collection." },
+  { id: "solar-system", title: "Solar system overview", faculty: "Natural & applied sciences", description: "Trace the Sun and simplified planetary orbits." },
+  { id: "ecosystem", title: "Ecosystem and food chain", faculty: "Natural & applied sciences", description: "Practise a simple ecosystem with producers and consumers." },
+  { id: "soil-profile", title: "Soil profile", faculty: "Agriculture & environmental sciences", description: "Trace soil horizons, surface vegetation and root layers." },
+  { id: "irrigation", title: "Field irrigation layout", faculty: "Agriculture & environmental sciences", description: "Trace a simple irrigation channel and field distribution lines." },
+  { id: "supply-demand", title: "Supply and demand graph", faculty: "Business & social sciences", description: "Practise axes, supply and demand curves, and their intersection." },
+  { id: "learning-cycle", title: "Learning cycle", faculty: "Education", description: "Trace a four-stage learning cycle and the links between its stages." },
+  { id: "law-hierarchy", title: "Court structure chart", faculty: "Law & public administration", description: "Practise a simple hierarchy chart of court levels and appeals." },
+  { id: "timeline", title: "Historical timeline", faculty: "Arts & humanities", description: "Trace a timeline with dates, periods and event markers." },
 ];
 
 const inkColours = ["#4d2637", "#245c82", "#24734e", "#a64d34", "#7650a4", "#252525"];
@@ -265,6 +284,199 @@ function TraceDiagram({ diagramId }: { diagramId: string }) {
       <ellipse cx="500" cy="580" rx="280" ry="350" />
       <path d="M170 580 H830 M205 420 H795 M205 740 H795" strokeWidth="7" />
       <path d="M500 230 V930" strokeWidth="7" />
+    </g>
+  );
+
+  if (diagramId === "skeleton") return (
+    <g {...line}>
+      <circle cx="500" cy="220" r="88" fill={shade} />
+      <path d="M445 300 L420 390 L425 610 L390 730 M555 300 L580 390 L575 610 L610 730 M420 390 Q500 350 580 390 M425 440 Q500 420 575 440 M425 500 Q500 480 575 500 M425 560 Q500 540 575 560" />
+      <path d="M425 390 C270 350 240 500 425 610 M575 390 C730 350 760 500 575 610" fill="none" />
+      <path d="M420 610 L500 700 L580 610 M500 700 L420 790 L360 940 M500 700 L580 790 L640 940 M420 790 L350 800 M580 790 L650 800" />
+      <path d="M420 390 L300 510 L220 680 M580 390 L700 510 L780 680 M390 730 L310 770 M610 730 L690 770" />
+    </g>
+  );
+  if (diagramId === "digestive") return (
+    <g {...line}>
+      <path d="M420 120 Q500 90 580 120 L600 300 Q680 370 680 520 L640 900 Q500 1010 360 900 L320 520 Q320 370 400 300Z" fill="#f5e9df" />
+      <path d="M500 120 L500 390 C500 430 560 430 600 470 C650 520 600 620 520 610 C450 600 440 520 490 485" />
+      <path d="M450 420 C350 390 335 480 375 550 C400 600 465 570 475 520" fill={shade} />
+      <path d="M500 610 C400 610 390 690 440 710 C500 735 600 680 610 740 C620 800 400 780 400 850 C400 910 600 920 610 850" strokeWidth="17" />
+      <path d="M400 420 Q330 350 360 300 M600 420 Q670 350 640 300" strokeWidth="10" />
+    </g>
+  );
+  if (diagramId === "kidney") return (
+    <g {...line}>
+      <path d="M420 250 C220 180 160 420 230 650 C280 820 430 850 490 700 C530 600 470 520 430 470 C390 420 490 320 420 250Z" fill={shade} />
+      <path d="M580 250 C780 180 840 420 770 650 C720 820 570 850 510 700 C470 600 530 520 570 470 C610 420 510 320 580 250Z" fill={shade} />
+      <path d="M470 500 L520 560 L500 700 L500 910 M530 500 L480 560 L500 700" />
+      <path d="M360 430 L450 500 L500 560 L560 500 L640 430 M360 570 L450 610 L500 650 L550 610 L640 570" strokeWidth="8" />
+    </g>
+  );
+  if (diagramId === "eye") return (
+    <g {...line}>
+      <path d="M120 580 Q300 250 500 250 Q700 250 880 580 Q700 910 500 910 Q300 910 120 580Z" fill={shade} />
+      <path d="M150 580 Q300 330 500 330 Q700 330 850 580 Q700 830 500 830 Q300 830 150 580Z" />
+      <circle cx="500" cy="580" r="160" fill="#dfc9a7" />
+      <circle cx="500" cy="580" r="75" fill="#9a7767" />
+      <circle cx="500" cy="580" r="32" fill="#4d2637" />
+      <path d="M650 450 Q790 580 650 710 M850 580 L970 580" />
+    </g>
+  );
+  if (diagramId === "gear") return (
+    <g {...line}>
+      <circle cx="380" cy="600" r="205" fill={shade} />
+      <circle cx="380" cy="600" r="82" fill="#fffdf9" />
+      <circle cx="700" cy="600" r="125" fill="#dfc9a7" />
+      <circle cx="700" cy="600" r="48" fill="#fffdf9" />
+      <path d="M380 345 V260 M380 940 V855 M125 600 H40 M720 600 H825 M200 420 L140 360 M560 780 L620 840 M200 780 L140 840 M560 420 L620 360" strokeWidth="30" />
+      <path d="M700 430 V365 M700 835 V770 M530 600 H465 M870 600 H935 M580 480 L535 435 M820 720 L865 765 M580 720 L535 765 M820 480 L865 435" strokeWidth="22" />
+      <path d="M462 600 H575" strokeWidth="12" />
+    </g>
+  );
+  if (diagramId === "beam") return (
+    <g {...line}>
+      <path d="M150 570 H850" strokeWidth="26" />
+      <path d="M210 570 L155 710 H265Z M790 570 L735 710 H845Z" fill={shade} />
+      <path d="M230 220 V480 M390 220 V480 M550 220 V480 M710 220 V480" strokeWidth="8" />
+      <path d="M210 460 L230 500 L250 460 M370 460 L390 500 L410 460 M530 460 L550 500 L570 460 M690 460 L710 500 L730 460" />
+      <path d="M210 780 V900 M790 780 V900 M175 875 L210 925 L245 875 M755 875 L790 925 L825 875" />
+    </g>
+  );
+  if (diagramId === "solar-panel") return (
+    <g {...line}>
+      <circle cx="780" cy="240" r="95" fill="#dfc9a7" />
+      <path d="M160 430 L720 430 L820 850 L260 850Z" fill={shade} />
+      <path d="M300 430 L400 850 M440 430 L540 850 M580 430 L680 850 M185 535 L745 535 M210 640 L770 640 M235 745 L795 745" strokeWidth="7" />
+      <path d="M480 850 V955 M360 955 H600" />
+      <path d="M740 350 L680 390 M830 355 L865 420 M900 250 L960 250" strokeWidth="8" />
+    </g>
+  );
+  if (diagramId === "network") return (
+    <g {...line}>
+      <rect x="390" y="440" width="220" height="180" rx="28" fill={shade} />
+      <path d="M500 440 L500 200 M390 500 L200 350 M390 560 L180 760 M610 500 L800 350 M610 560 L820 760 M500 620 L500 930" />
+      <rect x="420" y="100" width="160" height="100" rx="15" fill="#dfc9a7" />
+      <rect x="90" y="270" width="150" height="110" rx="15" fill="#dfc9a7" />
+      <rect x="90" y="730" width="170" height="110" rx="15" fill="#dfc9a7" />
+      <rect x="760" y="270" width="150" height="110" rx="15" fill="#dfc9a7" />
+      <rect x="750" y="730" width="170" height="110" rx="15" fill="#dfc9a7" />
+      <rect x="420" y="930" width="160" height="110" rx="15" fill="#dfc9a7" />
+      <circle cx="500" cy="530" r="35" fill="#fffdf9" strokeWidth="7" />
+    </g>
+  );
+  if (diagramId === "atom") return (
+    <g {...line}>
+      <ellipse cx="500" cy="600" rx="360" ry="145" transform="rotate(-28 500 600)" />
+      <ellipse cx="500" cy="600" rx="360" ry="145" transform="rotate(28 500 600)" />
+      <ellipse cx="500" cy="600" rx="360" ry="145" transform="rotate(90 500 600)" />
+      <circle cx="500" cy="600" r="75" fill="#dfc9a7" />
+      <circle cx="465" cy="575" r="25" fill="#a77b70" strokeWidth="5" />
+      <circle cx="535" cy="625" r="25" fill="#a77b70" strokeWidth="5" />
+      <circle cx="770" cy="400" r="28" fill="#4d2637" />
+      <circle cx="230" cy="800" r="28" fill="#4d2637" />
+      <circle cx="500" cy="240" r="28" fill="#4d2637" />
+    </g>
+  );
+  if (diagramId === "water-cycle") return (
+    <g {...line}>
+      <circle cx="770" cy="230" r="90" fill="#dfc9a7" />
+      <path d="M100 850 L280 600 L400 750 L570 500 L900 850Z" fill={shade} />
+      <path d="M150 900 Q350 840 550 900 T950 900" strokeWidth="18" />
+      <path d="M330 790 C280 650 300 520 360 430 M470 760 C520 600 540 500 570 420" strokeWidth="9" />
+      <path d="M325 470 L360 410 L395 470 M535 460 L570 400 L605 460" strokeWidth="8" />
+      <path d="M650 300 Q700 250 750 300 Q800 260 850 310 Q900 320 880 370 H650 Q610 340 650 300Z" fill="#ead9d2" />
+      <path d="M700 410 L680 510 M770 410 L750 510 M840 410 L820 510" strokeWidth="8" />
+      <path d="M660 485 L680 520 L700 485 M730 485 L750 520 L770 485 M800 485 L820 520 L840 485" strokeWidth="7" />
+    </g>
+  );
+  if (diagramId === "solar-system") return (
+    <g {...line}>
+      <circle cx="500" cy="600" r="85" fill="#dfc9a7" />
+      <ellipse cx="500" cy="600" rx="180" ry="180" />
+      <ellipse cx="500" cy="600" rx="290" ry="290" />
+      <ellipse cx="500" cy="600" rx="400" ry="400" />
+      <ellipse cx="500" cy="600" rx="480" ry="480" />
+      <circle cx="675" cy="600" r="22" fill="#a77b70" />
+      <circle cx="790" cy="600" r="35" fill="#a77b70" />
+      <circle cx="900" cy="600" r="28" fill="#a77b70" />
+      <circle cx="980" cy="600" r="19" fill="#a77b70" />
+    </g>
+  );
+  if (diagramId === "ecosystem") return (
+    <g {...line}>
+      <circle cx="780" cy="230" r="80" fill="#dfc9a7" />
+      <path d="M100 900 Q300 820 500 900 T900 900" />
+      <path d="M300 820 V540 M220 620 Q150 510 250 450 Q340 380 390 500 Q470 560 360 650Z" fill={shade} />
+      <path d="M650 830 Q650 600 780 480 Q900 600 870 830Z" fill="#ead9d2" />
+      <path d="M480 700 L570 620 L620 700 L700 650" strokeWidth="9" />
+      <path d="M550 595 L570 620 L535 630 M675 625 L700 650 L665 665" strokeWidth="7" />
+      <path d="M300 820 L250 920 M300 820 L350 920 M780 830 L730 920 M780 830 L830 920" />
+    </g>
+  );
+  if (diagramId === "soil-profile") return (
+    <g {...line}>
+      <rect x="140" y="250" width="720" height="180" fill="#d9c0b4" />
+      <rect x="140" y="430" width="720" height="220" fill="#c8a889" />
+      <rect x="140" y="650" width="720" height="250" fill="#dfc9a7" />
+      <path d="M140 250 H860 M140 430 H860 M140 650 H860 M140 900 H860" />
+      <path d="M500 250 V100 M500 300 L390 210 M500 300 L610 210 M500 390 L430 520 L390 680 M500 390 L570 520 L620 690 M500 390 L500 690" />
+      <path d="M270 250 V130 M730 250 V130 M250 250 L190 200 M750 250 L810 200" />
+    </g>
+  );
+  if (diagramId === "irrigation") return (
+    <g {...line}>
+      <path d="M140 300 H860 V900 H140Z" fill="#f5e9df" />
+      <path d="M140 430 H860 M140 570 H860 M140 710 H860" strokeWidth="15" />
+      <path d="M250 300 V900 M430 300 V900 M610 300 V900 M790 300 V900" strokeWidth="7" />
+      <path d="M250 430 L220 380 M250 430 L280 380 M430 570 L400 520 M430 570 L460 520 M610 710 L580 660 M610 710 L640 660 M790 430 L760 380 M790 430 L820 380" strokeWidth="9" />
+      <path d="M100 600 H140 M860 600 H930" strokeWidth="24" />
+    </g>
+  );
+  if (diagramId === "supply-demand") return (
+    <g {...line}>
+      <path d="M170 180 V900 H900" />
+      <path d="M230 260 L800 820" stroke="#a77b70" strokeWidth="16" />
+      <path d="M230 820 L800 260" stroke="#6d8b9b" strokeWidth="16" />
+      <circle cx="515" cy="545" r="23" fill="#4d2637" />
+      <path d="M515 545 V900 M170 545 H515" strokeDasharray="12 14" strokeWidth="5" />
+    </g>
+  );
+  if (diagramId === "learning-cycle") return (
+    <g {...line}>
+      <circle cx="500" cy="250" r="135" fill={shade} />
+      <circle cx="780" cy="600" r="135" fill="#dfc9a7" />
+      <circle cx="500" cy="940" r="135" fill={shade} />
+      <circle cx="220" cy="600" r="135" fill="#dfc9a7" />
+      <path d="M610 350 L690 445 M730 735 L610 840 M390 840 L310 735 M310 465 L390 350" strokeWidth="16" />
+      <path d="M665 415 L700 455 L645 460 M650 810 L610 855 L600 795 M345 785 L300 735 L355 730 M350 405 L390 355 L405 415" strokeWidth="9" />
+      <circle cx="500" cy="600" r="90" fill="#fffdf9" />
+    </g>
+  );
+  if (diagramId === "law-hierarchy") return (
+    <g {...line}>
+      <rect x="350" y="150" width="300" height="120" rx="12" fill={shade} />
+      <path d="M500 270 V380 M210 380 H790 M210 380 V470 M500 380 V470 M790 380 V470" />
+      <rect x="100" y="470" width="220" height="125" rx="12" fill="#dfc9a7" />
+      <rect x="390" y="470" width="220" height="125" rx="12" fill="#dfc9a7" />
+      <rect x="680" y="470" width="220" height="125" rx="12" fill="#dfc9a7" />
+      <path d="M210 595 V720 M500 595 V720 M790 595 V720 M210 720 H790" />
+      <rect x="270" y="720" width="460" height="140" rx="12" fill={shade} />
+    </g>
+  );
+  if (diagramId === "timeline") return (
+    <g {...line}>
+      <path d="M130 600 H870" strokeWidth="18" />
+      <path d="M230 540 V660 M400 540 V660 M570 540 V660 M740 540 V660" strokeWidth="12" />
+      <circle cx="230" cy="600" r="28" fill="#dfc9a7" />
+      <circle cx="400" cy="600" r="28" fill="#dfc9a7" />
+      <circle cx="570" cy="600" r="28" fill="#dfc9a7" />
+      <circle cx="740" cy="600" r="28" fill="#dfc9a7" />
+      <path d="M230 540 V350 H330 M400 660 V850 H500 M570 540 V350 H670 M740 660 V850 H840" />
+      <rect x="280" y="250" width="180" height="100" rx="10" fill={shade} />
+      <rect x="450" y="850" width="180" height="100" rx="10" fill={shade} />
+      <rect x="620" y="250" width="180" height="100" rx="10" fill={shade} />
+      <rect x="790" y="850" width="140" height="100" rx="10" fill={shade} />
     </g>
   );
   return null;

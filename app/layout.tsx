@@ -6,7 +6,7 @@ import "./notes/notes-theme.css";
 import NotesLauncher from "./notes/notes-launcher";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist({ variable: "--font-geist-mono", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "EduVanta",
@@ -14,8 +14,11 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   applicationName: "EduVanta",
   appleWebApp: { capable: true, title: "EduVanta", statusBarStyle: "default" },
-  icons: { icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }, { url: "/icon-512.png", sizes: "512x512", type: "image/png" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
-  themeColor: "#5b1730",
+  icons: {
+    icon: [{ url: "/graduation.png", sizes: "512x512", type: "image/png" }],
+    apple: [{ url: "/graduation.png", sizes: "512x512", type: "image/png" }]
+  },
+  themeColor: "#2688f7",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

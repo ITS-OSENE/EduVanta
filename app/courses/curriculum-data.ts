@@ -207,3 +207,97 @@ export const programmeDurationByTitle: Record<string, string> = {
   "Architecture": "5 years",
   "Law (LLB/JD)": "5 years",
 };
+
+const levelPlans: Record<string, string[][]> = {
+  "STEM": [
+    ["General Mathematics and Quantitative Reasoning","General Biology","General Chemistry","General Physics","Introduction to Computing","Communication in English","Laboratory / Studio Fundamentals"],
+    ["Core Principles of {field}","Research Methods and Scientific Writing","Applied Statistics","Discipline Laboratory I","Computational Methods","Foundations of {field}"],
+    ["Advanced {field} I","Discipline Laboratory II","Instrumentation and Measurement","Data Analysis","Design / Modelling Principles","Industrial or Field Practice"],
+    ["Advanced {field} II","Special Topics in {field}","Research Design","Professional Ethics and Safety","Project Development","Technical Elective"],
+    ["Current Developments in {field}","Final Year Research Project","Professional Practice","Industry Placement / Capstone","Advanced Technical Elective"],
+    ["Advanced Professional Practice","Integrated Design / Clinical / Field Project","Research Dissertation","Professional Preparation"],
+  ],
+  "Health & Medicine": [
+    ["General Biology","General Chemistry","General Physics","Basic Mathematics and Statistics","Introduction to Health Sciences","Communication in English","General Studies"],
+    ["Human Anatomy and Physiology","Medical / Health Biochemistry","Foundations of {field}","Developmental Psychology","Basic Pathology","Professional Communication","Introductory Practical Skills"],
+    ["Applied {field} I","Pharmacology / Therapeutics Foundations","Microbiology and Infection","Epidemiology and Public Health","Clinical / Laboratory Skills I","Professional Ethics"],
+    ["Applied {field} II","Clinical / Laboratory Practice II","Research Methods","Health Promotion and Education","Evidence-Based Practice","Specialty Studies I"],
+    ["Advanced {field} Practice","Clinical / Laboratory Placement","Health Services Management","Research Project","Specialty Studies II"],
+    ["Advanced Clinical / Professional Practice","Integrated Case Management","Professional Internship","Dissertation / Capstone"],
+  ],
+  "Business & Law": [
+    ["Principles of Management","Introduction to Economics","Business Mathematics","Financial Accounting I","Communication and Academic Writing","Introduction to Law and Society","Digital Skills"],
+    ["Organisational Behaviour","Microeconomics and Macroeconomics","Financial Accounting II","Business Statistics","Principles of {field}","Business and Commercial Law"],
+    ["Strategic Management","Financial Management","Marketing / Policy Analysis","Research Methods","Applied {field} I","Entrepreneurship and Innovation"],
+    ["Corporate Governance and Ethics","Operations and Project Management","Applied {field} II","Taxation / Regulatory Framework","Industry Practice","Specialist Electives"],
+    ["Strategic Leadership","Advanced {field}","Research Project","Professional Internship","Contemporary Issues in the Profession"],
+    ["Advanced Professional Practice","Capstone Consultancy / Dissertation","Professional Placement","Specialist Seminar"],
+  ],
+  "Social Sciences": [
+    ["Introduction to Sociology and Social Thought","Introduction to Psychology","Principles of Economics","Introduction to Political Science","Communication in English","Statistics for Social Sciences","Nigerian Society and Culture"],
+    ["Social Research Methods","Social Statistics","Classical and Contemporary Theory","Human Behaviour and Society","Foundations of {field}","Development and Social Change"],
+    ["Applied {field} I","Qualitative Research Methods","Quantitative Data Analysis","Public Policy and Institutions","Social Problems and Interventions","Fieldwork I"],
+    ["Applied {field} II","Advanced Research Methods","Programme Evaluation","Contemporary Issues in {field}","Fieldwork II","Research Proposal"],
+    ["Advanced Topics in {field}","Policy / Community Practice","Research Project","Professional Internship","Specialist Electives"],
+    ["Advanced Professional Practice","Dissertation / Capstone","Policy or Community Placement","Professional Seminar"],
+  ],
+  "Arts & Humanities": [
+    ["Introduction to {field}","Critical Reading and Interpretation","History of Ideas and Culture","Communication and Academic Writing","Research and Information Skills","Creative / Studio Practice I"],
+    ["Theory and Methods in {field}","Historical and Cultural Contexts","Text / Image / Performance Analysis","Creative / Studio Practice II","Digital Humanities","Research Methods"],
+    ["Advanced {field} I","Specialist Techniques and Practice","Criticism and Interpretation","Professional Practice and Ethics","Curatorial / Production Workshop","Elective Studies"],
+    ["Advanced {field} II","Contemporary Debates","Independent Creative Project","Research Seminar","Industry / Community Placement"],
+    ["Special Topics in {field}","Final Project / Dissertation","Professional Portfolio","Advanced Studio / Field Practice","Career and Enterprise Skills"],
+    ["Advanced Professional Portfolio","Dissertation / Major Production","Professional Placement","Public Presentation"],
+  ],
+  "Education": [
+    ["Foundations of Education","Educational Psychology","Introduction to {field}","Communication in English","ICT in Education","Sociology of Education","General Studies"],
+    ["Curriculum Studies","Child and Adolescent Development","Educational Measurement","Teaching Methods I","Inclusive Education","Instructional Technology"],
+    ["Teaching Methods II","Classroom Assessment","Educational Research Methods","Guidance and Counselling","Subject / Specialisation Studies","Microteaching"],
+    ["Educational Administration","Teaching Practice I","Curriculum Evaluation","Educational Statistics","Special Needs and Inclusive Practice","School Organisation"],
+    ["Teaching Practice II","Education Policy and Planning","Research Project","Professional Ethics","Advanced Specialisation"],
+    ["Advanced Teaching Practice","Dissertation / Capstone","Educational Leadership","Professional Portfolio"],
+  ],
+  "Agriculture & Services": [
+    ["Introduction to {field}","General Biology","General Chemistry","Mathematics and Statistics","Introduction to Economics","Communication in English","Practical Skills I"],
+    ["Principles of Production and Management","Soil / Food / Service Science","Biological Systems","Applied Economics","Practical Skills II","Research and Data Skills"],
+    ["Applied {field} I","Resource and Operations Management","Quality and Safety Systems","Field / Laboratory Practice I","Entrepreneurship","Environmental Sustainability"],
+    ["Applied {field} II","Planning and Development","Research Methods","Field / Industry Practice II","Policy and Regulation","Specialist Elective"],
+    ["Advanced {field}","Final Year Research Project","Professional Placement","Enterprise and Innovation","Specialist Practice"],
+    ["Advanced Professional Practice","Capstone / Dissertation","Industry Internship","Professional Seminar"],
+  ],
+};
+
+const durationFor = (title: string, faculty: string) => {
+  if (programmeDurationByTitle[title]) return programmeDurationByTitle[title];
+  if (faculty === "Health & Medicine") return "4–6 years (programme dependent)";
+  if (faculty === "STEM" && /engineering|architecture/i.test(title)) return "5 years (programme dependent)";
+  return "4 years (typical; confirm with your university)";
+};
+
+export function getProgrammeCurriculum(title: string, faculty: string, discipline: string): ProgrammeCurriculum {
+  const exact = programmeCurricula[title];
+  if (exact) return exact;
+  const duration = durationFor(title, faculty);
+  const years = /6 years/.test(duration) ? 6 : /5 years/.test(duration) ? 5 : 4;
+  const plan = levelPlans[faculty] ?? levelPlans["STEM"];
+  const levels: CurriculumLevel[] = Array.from({ length: years }, (_, index) => {
+    const level = (index + 1) * 100;
+    const courses = plan[index].map((name, itemIndex) => ({
+      title: name.replaceAll("{field}", title),
+      note: undefined,
+    }));
+    if (index === 1) courses.unshift({ title: title + " I", note: undefined });
+    if (index === 2) courses.unshift({ title: title + " II", note: undefined });
+    return {
+      level,
+      courses,
+      note: "Indicative programme study map for " + title + ". Confirm exact course titles, codes, semester placement and professional requirements in your university's approved handbook.",
+    };
+  });
+  return {
+    award: "Undergraduate programme",
+    duration,
+    source: "EduVanta indicative study map · " + discipline,
+    levels,
+  };
+}

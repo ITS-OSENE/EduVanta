@@ -1,0 +1,101 @@
+/* My Notes: readable warm-paper notebook theme */
+.notes-modal {
+  background: #fbf8f1;
+  color: #654b3c;
+  opacity: 1;
+}
+
+.notes-modal .notes-page {
+  background: #fbf8f1;
+  color: #654b3c;
+}
+
+.notes-modal .notes-heading h1,
+.notes-modal .notes-heading h1 em {
+  color: #805b43;
+}
+
+.notes-modal .notes-heading > p:last-child,
+.notes-modal .notes-eyebrow,
+.notes-modal .notes-save-status,
+.notes-modal .notes-editor-footnote,
+.notes-modal .notes-drawing-tools {
+  color: #987b63;
+}
+
+.notes-modal .notes-workspace {
+  background: #fbf8f1;
+  border-color: #dfd1bd;
+}
+
+.notes-modal .notes-sidebar {
+  background: #f3eadc;
+  border-color: #dfd1bd;
+}
+
+.notes-modal .notes-editor {
+  background: #fbf8f1;
+  color: #654b3c;
+}
+
+.notes-modal .notes-sidebar-heading span,
+.notes-modal .notes-list-item span,
+.notes-modal .notes-list-item small,
+.notes-modal .notes-empty-list {
+  color: #987b63;
+}
+
+.notes-modal .notes-list-item strong,
+.notes-modal .notes-title-input {
+  color: #76533d;
+}
+
+.notes-modal .notes-list-item.active {
+  background: #fffdf9;
+  border-color: #d9c7b1;
+}
+
+.notes-modal .notes-title-input {
+  border-color: #d9c7b1;
+  background: transparent;
+  caret-color: #76533d;
+}
+
+.notes-modal .notes-title-input::placeholder {
+  color: #b29a82;
+  opacity: 1;
+}
+
+.notes-modal .notes-writing-area {
+  background: #fffdf9;
+  color: #76533d;
+  border-color: #d9c7b1;
+  caret-color: #76533d;
+}
+
+.notes-modal .notes-writing-area::placeholder {
+  color: #ad947b;
+  opacity: 1;
+}
+
+.notes-modal .notes-mode-tabs button,
+.notes-modal .notes-delete-button,
+.notes-modal .notes-drawing-tools button {
+  color: #76533d;
+  border-color: #d9c7b1;
+}
+
+.notes-modal .notes-mode-tabs button.active {
+  color: #f7ead7;
+  background: #4d2637;
+  border-color: #4d2637;
+}
+
+.notes-modal .notes-welcome h2,
+.notes-modal .notes-welcome p {
+  color: #76533d;
+}
+
+.notes-modal .notes-modal-loading {
+  color: #76533d;
+}

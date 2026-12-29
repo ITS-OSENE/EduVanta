@@ -85,7 +85,7 @@ export async function GET() {
       mode: row.mode,
       startsAt: row.starts_at ?? "",
       endsAt: row.ends_at ?? "",
-      greeting: row.greeting ?? "",
+      greeting: row.enabled && withinSchedule ? (row.greeting ?? "") : "",
     });
   } catch (error) {
     console.error("Seasonal theme read failed:", error);

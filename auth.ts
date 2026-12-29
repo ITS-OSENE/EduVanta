@@ -18,5 +18,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   session: {
     strategy: "database",
   },
+  callbacks: {
+    // Auth.js does not expose the database user ID on the default session.
+    // EduVanta's private student features need this ID to scope each student's data.
+    session({ session, user }) {
+      if (session.user) session.user.id = user.id;
+      return session;
+    },
+  },
   trustHost: true,
 });

@@ -2,7 +2,6 @@ import { neon } from "@neondatabase/serverless";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 
-export const dynamic = "force-dynamic";
 
 const ADMIN_EMAIL = "eduvanta03@gmail.com";
 const themes = ["normal", "christmas", "easter", "new-year", "halloween", "ramadan", "eid"] as const;

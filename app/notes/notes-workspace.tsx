@@ -449,7 +449,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
                       <pattern id="note-lines" width="1000" height="42" patternUnits="userSpaceOnUse"><path d="M0 41.5H1000" stroke="#eadfce" strokeWidth="1.5" /></pattern>
                       <mask id={drawingMaskId} maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1200">
                         <rect width="1000" height="1200" fill="white" />
-                        {strokes.map((stroke, index) => <path key={"mask-" + index} d={strokePath(stroke)} fill="none" stroke={stroke.tool === "eraser" ? "black" : "white"} strokeWidth={stroke.size} strokeLinecap="round" strokeLinejoin="round" />)}
+                        {strokes.map((stroke, index) => <path key={"mask-" + index} d={strokePath(stroke)} fill="none" stroke={stroke.tool === "eraser" ? "black" : "white"} strokeWidth={stroke.size * 3} strokeLinecap="round" strokeLinejoin="round" />)}
                       </mask>
                     </defs>
                     <rect width="1000" height="1200" fill="#fffdf9" />
@@ -462,7 +462,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
                           d={strokePath(stroke)}
                           fill="none"
                           stroke={stroke.color}
-                          strokeWidth={stroke.size}
+                          strokeWidth={stroke.size * 3}
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           opacity={stroke.tool === "highlighter" ? 0.32 : 1}

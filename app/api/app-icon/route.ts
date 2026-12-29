@@ -1,11 +1,10 @@
-import { neon } from "@neondatabase/serverless";
 import { NextResponse } from "next/server";
 
-// Keep this route runtime-rendered for the seasonal manifest icon.
+// The icon is selected from the calendar on every request. No admin action,
+// database setting, or manual override is required.
 export const instant = false;
 
 type Theme = "normal" | "christmas" | "easter" | "new-year" | "halloween" | "ramadan" | "eid";
-const validThemes: Theme[] = ["normal", "christmas", "easter", "new-year", "halloween", "ramadan", "eid"];
 
 function easterSunday(year: number) {
   const a = year % 19, b = Math.floor(year / 100), c = year % 100;
@@ -19,15 +18,40 @@ function easterSunday(year: number) {
 }
 
 function automaticTheme(now: Date): Theme {
-  const year = now.getUTCFullYear(), month = now.getUTCMonth() + 1, day = now.getUTCDate();
-  if (month === 12 && day >= 15) return "christmas";
-  if (month === 1 && day <= 5) return "new-year";
+  const year = now.getUTCFullYear();
+  const month = now.getUTCMonth() + 1;
+  const day = now.getUTCDate();
+
+  // New Year takes priority over the Christmas window at year-end.
+  if ((month === 12 && day >= 27) || (month === 1 && day <= 5)) return "new-year";
+  if (month === 12 && day >= 15 && day <= 26) return "christmas";
   if ((month === 10 && day >= 20) || (month === 11 && day === 1)) return "halloween";
+
+  // Umm al-Qura provides an automatic lunar-calendar estimate for Ramadan
+  // and both Eid periods. Local moon sightings can differ by about a day.
+  try {
+    const hijri = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", {
+      month: "numeric",
+      day: "numeric",
+      timeZone: "UTC",
+    }).formatToParts(now);
+    const hijriMonth = Number(hijri.find((part) => part.type === "month")?.value);
+    const hijriDay = Number(hijri.find((part) => part.type === "day")?.value);
+    if (hijriMonth === 10 && hijriDay >= 1 && hijriDay <= 3) return "eid";
+    if (hijriMonth === 12 && hijriDay >= 10 && hijriDay <= 13) return "eid";
+    if (hijriMonth === 9) return "ramadan";
+  } catch {
+    // If the runtime lacks the lunar calendar, continue with Gregorian dates.
+  }
+
   const easter = easterSunday(year);
-  const start = new Date(easter), end = new Date(easter);
+  const start = new Date(easter);
+  const end = new Date(easter);
   start.setUTCDate(start.getUTCDate() - 3);
   end.setUTCDate(end.getUTCDate() + 1);
-  return now >= start && now <= end ? "easter" : "normal";
+  if (now >= start && now <= end) return "easter";
+
+  return "normal";
 }
 
 function svg(theme: Exclude<Theme, "normal">) {
@@ -44,28 +68,15 @@ function svg(theme: Exclude<Theme, "normal">) {
 }
 
 export async function GET() {
-  try {
-    const connectionString = process.env.DATABASE_URL;
-    if (!connectionString) throw new Error("DATABASE_URL is not configured.");
-    const sql = neon(connectionString);
-    const rows = await sql`SELECT enabled, theme, mode, starts_at, ends_at FROM public.site_theme_settings WHERE id = 1 LIMIT 1`;
-    const row = rows[0] as { enabled: boolean; theme: string; mode: string; starts_at: string | null; ends_at: string | null } | undefined;
-    if (!row || !row.enabled) return NextResponse.redirect(new URL("/graduation.png", process.env.NEXT_PUBLIC_SITE_URL || "https://edu-vanta-sigma.vercel.app"), 302);
-
-    const now = new Date();
-    const startsAt = row.starts_at ? new Date(row.starts_at) : null;
-    const endsAt = row.ends_at ? new Date(row.ends_at) : null;
-    if ((startsAt && now < startsAt) || (endsAt && now > endsAt)) {
-      return NextResponse.redirect(new URL("/graduation.png", process.env.NEXT_PUBLIC_SITE_URL || "https://edu-vanta-sigma.vercel.app"), 302);
-    }
-    const selected = row.mode === "automatic" ? automaticTheme(now) : row.theme;
-    const theme = validThemes.includes(selected as Theme) ? selected as Theme : "normal";
-    if (theme === "normal") return NextResponse.redirect(new URL("/graduation.png", process.env.NEXT_PUBLIC_SITE_URL || "https://edu-vanta-sigma.vercel.app"), 302);
-    return new NextResponse(svg(theme), {
-      headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "no-store, max-age=0", "Content-Disposition": "inline" },
-    });
-  } catch (error) {
-    console.error("Seasonal app icon generation failed:", error);
+  const theme = automaticTheme(new Date());
+  if (theme === "normal") {
     return NextResponse.redirect(new URL("/graduation.png", process.env.NEXT_PUBLIC_SITE_URL || "https://edu-vanta-sigma.vercel.app"), 302);
   }
+  return new NextResponse(svg(theme), {
+    headers: {
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Cache-Control": "no-store, max-age=0, must-revalidate",
+      "Content-Disposition": "inline",
+    },
+  });
 }

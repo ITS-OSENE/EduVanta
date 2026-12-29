@@ -16,7 +16,6 @@ const footerSections = [
     label: "Your study space",
     links: [
       { href: "/practice", label: "Practice and tests" },
-      { href: "/notes", label: "My Notes" },
       { href: "/account", label: "Student account" },
       { href: "/login", label: "Sign in" },
     ],

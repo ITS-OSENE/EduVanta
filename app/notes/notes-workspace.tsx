@@ -139,7 +139,10 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
     } catch {
       // Continue drawing inside the page even when pointer capture is unsupported.
     }
-    setStrokes((current) => [...current, [pointFromEvent(event)]]);
+    // Read the pointer coordinates immediately. React may run the state
+    // updater after the event handler, when event.currentTarget is no longer set.
+    const firstPoint = pointFromEvent(event);
+    setStrokes((current) => [...current, [firstPoint]]);
   }
 
   function continueDrawing(event: React.PointerEvent<HTMLDivElement>) {

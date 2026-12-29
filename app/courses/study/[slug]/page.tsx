@@ -3,6 +3,7 @@ import SiteHeader from "../../../site-header";
 import SiteFooter from "../../../site-footer";
 import { courseCatalog } from "../../data";
 import { getStudyGuide } from "../../course-guide-content";
+import { programmeCurricula } from "../../curriculum-data";
 
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -18,7 +19,7 @@ export default async function CourseStudyPage({ params, searchParams }: { params
     facultyLabel: programme?.facultyLabel ?? "Health & Medicine", discipline: programme?.discipline ?? "Nursing & Allied Health",
     className: programme?.className ?? "health", image: programme?.image ?? "/courses/nursing.jpg",
   };
-  const level = search.level ?? "100";
+  const level = "COURSE GUIDE";
   const guide = getStudyGuide(course.title, course.facultyLabel, course.discipline);
 
   if (!guide) {

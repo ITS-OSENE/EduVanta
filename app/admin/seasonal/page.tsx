@@ -3,6 +3,8 @@ import Link from "next/link";
 import { auth } from "@/auth";
 import SeasonalSettings from "./seasonal-settings";
 
+export const instant = false;
+
 export const metadata = {
   title: "Seasonal theme settings | EduVanta",
   robots: { index: false, follow: false },

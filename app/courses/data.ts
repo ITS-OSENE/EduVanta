@@ -1,6 +1,7 @@
 export type CourseFacultyLabel =
   | "STEM"
   | "Health Sciences"
+  | "Pharmacy"
   | "Business & Law"
   | "Social Sciences"
   | "Arts & Humanities"

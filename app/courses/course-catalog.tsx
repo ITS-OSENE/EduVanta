@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState } from "react";
 import CourseAssistant from "./course-assistant";
 import CourseOutlines from "./course-outlines";
-import CourseCodeMapper from "./course-code-mapper";
 import type { Course, CourseFacultyLabel } from "./data";
 import { courseFaculties } from "./data";
 
@@ -95,7 +94,6 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
       ) : <>
         <div className="selected-curriculum-country"><div><span className="curriculum-step">STEP 02 / COUNTRY SELECTED</span><h2>{selectedCountry.name}</h2><p>{selectedCountry.framework}</p></div><button type="button" onClick={()=>setSelectedCountry(null)}>Change country</button></div>
         <div className="country-curriculum-note"><strong>Curriculum context</strong><span>{selectedCountry.note}</span></div>
-        <CourseCodeMapper countryName={selectedCountry.name} />
         <div className="curriculum-directory-heading"><span className="curriculum-step">STEP 03 / ACADEMIC DIRECTORY</span><h2>Choose your faculty and programme.</h2><p>Explore available fields below. Course structures must be checked against relevant national, institutional and professional sources.</p></div>
       <div className="catalog-toolbar">
         <div

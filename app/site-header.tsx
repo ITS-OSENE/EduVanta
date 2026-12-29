@@ -38,28 +38,18 @@ async function HeaderAuthAction() {
     );
   }
 
+  const isAdmin = session.user.email?.trim().toLowerCase() === "eduvanta03@gmail.com";
   return (
-    <Link
-      aria-label={`Your account, ${displayName}`}
-      className="header-profile-link"
-      href="/account"
-      title="Your account"
-    >
-      {session.user.image ? (
-        <Image
-          alt=""
-          className="header-avatar"
-          height={42}
-          src={session.user.image}
-          unoptimized
-          width={42}
-        />
-      ) : (
-        <span className="header-avatar-placeholder" aria-hidden="true">
-          {displayName.charAt(0).toUpperCase()}
-        </span>
-      )}
-    </Link>
+    <div className="header-account-actions">
+      {isAdmin && <Link className="header-cta login-cta" href="/admin" title="Open admin dashboard">Admin</Link>}
+      <Link aria-label={`Your account, ${displayName}`} className="header-profile-link" href="/account" title="Your account">
+        {session.user.image ? (
+          <Image alt="" className="header-avatar" height={42} src={session.user.image} unoptimized width={42} />
+        ) : (
+          <span className="header-avatar-placeholder" aria-hidden="true">{displayName.charAt(0).toUpperCase()}</span>
+        )}
+      </Link>
+    </div>
   );
 }
 

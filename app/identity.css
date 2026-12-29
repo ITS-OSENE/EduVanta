@@ -45,3 +45,17 @@
 .ev-faculty-arrow{color:var(--ev-burgundy);font-size:16px;text-align:right}
 .ev-home a:focus-visible{outline:2px solid var(--ev-gold);outline-offset:4px}
 @media(max-width:650px){.ev-faculties{padding-top:8px!important;padding-bottom:68px!important}.ev-faculty-grid{grid-template-columns:1fr}.ev-faculty-entry:nth-child(odd){border-right:0}.ev-faculty-entry{min-height:72px;padding:14px 8px}.ev-faculty-name{font-size:17px}}
+
+
+/* Keep the shared mobile menu visible on the editorial home page too. */
+@media(max-width:760px){
+  .ev-home .site-header .main-nav{display:none!important}
+  .ev-home .site-header .mobile-menu{display:block!important;margin-left:auto}
+  .ev-home .site-header{gap:12px}
+  .ev-home .site-header .header-cta{min-height:38px;padding:0 12px;font-size:11px}
+}
+@media(max-width:380px){
+  .ev-home .site-header{width:calc(100% - 24px);gap:8px}
+  .ev-home .brand{font-size:18px;gap:5px}
+  .ev-home .brand-mark{width:29px;height:29px}
+}

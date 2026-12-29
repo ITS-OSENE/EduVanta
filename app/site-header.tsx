@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import MobileMenu from "./mobile-menu";
 import { io } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
@@ -94,6 +95,7 @@ export default function SiteHeader({ activePage }: SiteHeaderProps) {
           </Link>
         ))}
       </nav>
+      <MobileMenu navigation={navigation} activePage={activePage} />
       <Suspense
         fallback={
           <span className="header-profile-link header-profile-loading" aria-hidden="true">

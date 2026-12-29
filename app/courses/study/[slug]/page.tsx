@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
 import SiteHeader from "../../../site-header";
 import SiteFooter from "../../../site-footer";
 import { courseCatalog } from "../../data";
@@ -9,19 +6,19 @@ import { getStudyGuide } from "../../course-guide-content";
 
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-export default function CourseStudyPage() {
-  const params = useParams<{ slug: string }>();
-  const search = useSearchParams();
-  const matchedCourse = courseCatalog.find((item) => slugify(item.title) === params.slug);
-  const programmeName = search.get("programme") ?? "";
+export default async function CourseStudyPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ level?: string; programme?: string }> }) {
+  const { slug } = await params;
+  const search = await searchParams;
+  const matchedCourse = courseCatalog.find((item) => slugify(item.title) === slug);
+  const programmeName = search.programme ?? "";
   const programme = courseCatalog.find((item) => item.title === programmeName);
-  const titleFromSlug = params.slug.split("-").map((part) => part ? part[0].toUpperCase() + part.slice(1) : "").join(" ");
+  const titleFromSlug = slug.split("-").map((part) => part ? part[0].toUpperCase() + part.slice(1) : "").join(" ");
   const course = matchedCourse ?? {
-    id: params.slug, title: titleFromSlug, faculty: programme?.faculty ?? "Health, Medicine & Veterinary Sciences",
+    id: slug, title: titleFromSlug, faculty: programme?.faculty ?? "Health, Medicine & Veterinary Sciences",
     facultyLabel: programme?.facultyLabel ?? "Health & Medicine", discipline: programme?.discipline ?? "Nursing & Allied Health",
     className: programme?.className ?? "health", image: programme?.image ?? "/courses/nursing.jpg",
   };
-  const level = search.get("level") ?? "100";
+  const level = search.level ?? "100";
   const guide = getStudyGuide(course.title, course.facultyLabel, course.discipline);
 
   if (!guide) {

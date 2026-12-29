@@ -19,8 +19,11 @@ export async function generateStaticParams() {
 export default async function CourseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const matchedCourse = courseCatalog.find((item) => slugify(item.title) === slug);
-  const programmeName = "";
-  const programme = courseCatalog.find((item) => item.title === programmeName);
+  const parentProgrammeTitle = Object.entries(programmeCurricula).find(([, curriculum]) =>
+    curriculum.levels.some((level) => level.courses.some((item) => slugify(item.title) === slug)) ||
+    curriculum.electives?.some((title) => slugify(title) === slug),
+  )?.[0];
+  const programme = courseCatalog.find((item) => item.title === parentProgrammeTitle);
   const titleFromSlug = slug.split("-").map((part) => part ? part[0].toUpperCase() + part.slice(1) : "").join(" ");
   const course = matchedCourse ?? {
     id: slug, title: titleFromSlug, faculty: programme?.faculty ?? "Health, Medicine & Veterinary Sciences",

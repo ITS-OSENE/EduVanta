@@ -1,4 +1,4 @@
-const CACHE_NAME = "eduvanta-shell-v3";
+const CACHE_NAME = "eduvanta-shell-v4";
 const OFFLINE_URL = "/offline.html";
 const SHELL_ASSETS = [OFFLINE_URL, "/manifest.json", "/icon.svg", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 

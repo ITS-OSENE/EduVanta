@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { listStudentNotes } from "./actions";
 import NotesWorkspace from "./notes-workspace";
 
@@ -17,12 +16,13 @@ export default function NotesLauncher() {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [notes, setNotes] = useState<Note[] | null>(null);
-  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
 
   async function showNotebook() {
     setOpen(true);
     if (notes !== null || loading) return;
     setLoading(true);
+    setError(null);
     try {
       const savedNotes = await listStudentNotes();
       setNotes(savedNotes.map((note) => ({
@@ -33,8 +33,9 @@ export default function NotesLauncher() {
         updatedAt: note.updatedAt.toISOString(),
       })));
     } catch {
-      setOpen(false);
-      router.push("/login?callbackUrl=%2F");
+      // Keep the notebook open and explain the problem. Redirecting here
+      // made database or session errors look like an unexpected sign-out.
+      setError("We couldn't load your notes. Please make sure you're signed in on this same EduVanta preview address, then try again. If it still fails, the preview database may need its notes table migration.");
     } finally {
       setLoading(false);
     }
@@ -65,8 +66,14 @@ export default function NotesLauncher() {
               <span><span aria-hidden="true">✎</span> My study notebook</span>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close notebook">×</button>
             </div>
-            {loading || notes === null ? (
+            {loading || notes === null && !error ? (
               <div className="notes-modal-loading">Opening your notebook…</div>
+            ) : error ? (
+              <div className="notes-modal-loading" role="alert">
+                <p>{error}</p>
+                <button type="button" onClick={showNotebook}>Try again</button>
+                <a href="/login?callbackUrl=%2F">Sign in</a>
+              </div>
             ) : (
               <NotesWorkspace initialNotes={notes} />
             )}

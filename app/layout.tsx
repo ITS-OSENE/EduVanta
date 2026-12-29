@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   applicationName: "EduVanta",
   appleWebApp: { capable: true, title: "EduVanta", statusBarStyle: "default" },
   icons: {
-    icon: [{ url: "/graduation.png", sizes: "512x512", type: "image/png" }],
+    icon: [{ url: "/api/app-icon", sizes: "512x512", type: "image/svg+xml" }],
     apple: [{ url: "/graduation.png", sizes: "512x512", type: "image/png" }]
   },
   themeColor: "#2688f7",

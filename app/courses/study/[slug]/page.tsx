@@ -7,11 +7,19 @@ import { programmeCurricula } from "../../curriculum-data";
 
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-export default async function CourseStudyPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ level?: string; programme?: string }> }) {
+export async function generateStaticParams() {
+  const titles = new Set(courseCatalog.map((item) => item.title));
+  Object.values(programmeCurricula).forEach((curriculum) => {
+    curriculum.levels.forEach((level) => level.courses.forEach((item) => titles.add(item.title)));
+    curriculum.electives?.forEach((title) => titles.add(title));
+  });
+  return Array.from(titles).map((title) => ({ slug: slugify(title) }));
+}
+
+export default async function CourseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const search = await searchParams;
   const matchedCourse = courseCatalog.find((item) => slugify(item.title) === slug);
-  const programmeName = search.programme ?? "";
+  const programmeName = "";
   const programme = courseCatalog.find((item) => item.title === programmeName);
   const titleFromSlug = slug.split("-").map((part) => part ? part[0].toUpperCase() + part.slice(1) : "").join(" ");
   const course = matchedCourse ?? {

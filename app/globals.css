@@ -6999,3 +6999,24 @@ h1, h2, h3 {
   .site-header .brand-mark { width: 29px; height: 29px; }
   .mobile-menu-trigger { padding: 0 9px; }
 }
+
+
+/* Give the mobile course library more breathing room without hiding content. */
+@media(max-width:650px){
+  .journal-catalogue .journal-masthead{padding-bottom:8px}
+  .journal-catalogue .journal-collection{padding-top:38px;padding-bottom:44px}
+  .journal-catalogue .journal-section-heading{gap:14px;margin-bottom:22px}
+  .journal-catalogue .journal-section-heading h2{font-size:clamp(35px,10vw,43px);line-height:1.08}
+  .journal-catalogue .journal-section-aside p{font-size:12px;line-height:1.7}
+  .journal-catalogue .curriculum-explorer{padding:20px 16px}
+  .journal-catalogue .curriculum-explorer-heading h2,
+  .journal-catalogue .selected-curriculum-country h2,
+  .journal-catalogue .curriculum-directory-heading h2{font-size:clamp(25px,7vw,32px);line-height:1.15}
+  .journal-catalogue .catalog-toolbar{gap:9px;margin-top:18px}
+  .journal-catalogue .course-search{min-height:48px}
+  .journal-catalogue .catalog-count{margin:0;font-size:11px}
+  .journal-catalogue .subject-filters{gap:8px;padding:4px 0 9px}
+  .journal-catalogue .subject-filter{padding:9px 12px;font-size:11px}
+  .journal-catalogue .journal-course-card{margin-bottom:4px}
+  .journal-catalogue .journal-course-details{padding:18px 16px}
+}

@@ -69,7 +69,7 @@ export default function CourseOutlines({ course, onClose }: { course: Course; on
               <section className="curriculum-electives">
                 <span>OPTIONAL / SPECIALTY AREAS</span><h3>Additional nursing specialties</h3>
                 <p>These are listed by the NUC as nursing practice specialty areas. Their level and availability are determined by the university.</p>
-                <div className="curriculum-elective-tags">{curriculum.electives.map((item) => <span key={item}>{item}</span>)}</div>
+                <div className="curriculum-elective-tags">{curriculum.electives.map((item) => <Link key={item} href={"/courses/study/" + item.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "?level=500&programme=" + encodeURIComponent(course.title)}>{item} ↗</Link>)}</div>
               </section>
             )}
             <p className="course-outline-disclaimer">{isVerifiedCurriculum ? "Reference: " + curriculum.source + ". This is a core curriculum reference, not a guaranteed semester registration sheet. Each university may add courses and arrange semesters differently." : "Indicative study map: " + curriculum.source + ". The course titles are a subject-area guide, not an official university-approved registration list. Exact course names, codes, level placement and duration must be confirmed against the student's university handbook."} Select any course above to open its learning guide, notes and practical illustrations.</p>

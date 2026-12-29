@@ -99,3 +99,6 @@
 .notes-modal .notes-modal-loading {
   color: #76533d;
 }
+
+.notes-modal .notes-drawing-surface{height:300px;min-height:260px}
+.notes-modal .notes-drawing-canvas{min-height:0}

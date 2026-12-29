@@ -28,7 +28,9 @@ function normalizeSearchText(value: string) {
 }
 
 export default function CourseCatalog({ courses }: { courses: Course[] }) {
-  const [activeContinent, setActiveContinent] = useState<string | null>(null);\n  const [selectedCountry, setSelectedCountry] = useState<CountryOption | null>(null);\n  const [activeFaculty, setActiveFaculty] = useState<CourseFacultyLabel | "All areas">("All areas");
+  const [activeContinent, setActiveContinent] = useState<string | null>(null);
+  const [selectedCountry, setSelectedCountry] = useState<CountryOption | null>(null);
+  const [activeFaculty, setActiveFaculty] = useState<CourseFacultyLabel | "All areas">("All areas");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);

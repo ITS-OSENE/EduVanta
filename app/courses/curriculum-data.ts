@@ -269,7 +269,7 @@ const levelPlans: Record<string, string[][]> = {
 
 const durationFor = (title: string, faculty: string) => {
   if (programmeDurationByTitle[title]) return programmeDurationByTitle[title];
-  if (faculty === "Health & Medicine") return "4–6 years (programme dependent)";
+  if (faculty === "Health & Medicine") return "4 years typical; confirm programme requirements";
   if (faculty === "STEM" && /engineering|architecture/i.test(title)) return "5 years (programme dependent)";
   return "4 years (typical; confirm with your university)";
 };

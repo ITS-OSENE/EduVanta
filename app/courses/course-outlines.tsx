@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import type { Course } from "./data";
 import { programmeCurricula, programmeDurationByTitle } from "./curriculum-data";
 
@@ -52,7 +53,7 @@ export default function CourseOutlines({ course, onClose }: { course: Course; on
                 {selectedLevel.note && <p className="curriculum-level-note">{selectedLevel.note}</p>}
                 <div className="curriculum-course-list">
                   {selectedLevel.courses.map((item, index) => (
-                    <article className="curriculum-course-row" key={item.code ? item.code + item.title : item.title}>
+                    <Link className="curriculum-course-row curriculum-course-link" href={`/courses/${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}?programme=${encodeURIComponent(course.title)}&level=${selectedLevel.level}`} key={item.code ? item.code + item.title : item.title}>
                       <span className="curriculum-course-index">{String(index + 1).padStart(2, "0")}</span>
                       <div className="curriculum-course-name"><strong>{item.title}</strong>{item.code && <span>{item.code}</span>}</div>
                       {item.units !== undefined && <span className="curriculum-course-units">{item.units} {item.units === 1 ? "unit" : "units"}</span>}
@@ -65,7 +66,7 @@ export default function CourseOutlines({ course, onClose }: { course: Course; on
               <section className="curriculum-electives">
                 <span>OPTIONAL / SPECIALTY AREAS</span><h3>Additional nursing specialties</h3>
                 <p>These are listed by the NUC as nursing practice specialty areas. Their level and availability are determined by the university.</p>
-                <div className="curriculum-elective-tags">{curriculum.electives.map((item) => <span key={item}>{item}</span>)}</div>
+                <div className="curriculum-elective-tags">{curriculum.electives.map((item) => <Link key={item} href={`/courses/${item.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}?programme=${encodeURIComponent(course.title)}`}>{item} <span aria-hidden="true">↗</span></Link>)}</div>
               </section>
             )}
             <p className="course-outline-disclaimer">Reference: {curriculum.source}. This is the NUC core curriculum structure, not a guaranteed semester registration sheet. NUC provides minimum core requirements; each university adds its own courses and may arrange semesters differently.</p>

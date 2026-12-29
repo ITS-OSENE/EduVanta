@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import CourseAssistant from "./course-assistant";
+import CourseOutlines from "./course-outlines";
 import type { Course, CourseFacultyLabel } from "./data";
 import { courseFaculties } from "./data";
 
@@ -21,6 +22,7 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [selectedOutline, setSelectedOutline] = useState<{ course: Course; type: "course" | "teaching" } | null>(null);
   const [isCourseMenuOpen, setIsCourseMenuOpen] = useState(false);
   const normalizedQuery = normalizeSearchText(query);
   const suggestedCourses = courses.filter((course) =>
@@ -191,6 +193,18 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
                   <div className="journal-course-meta"><span>{course.facultyLabel}</span><i />{course.discipline}</div>
                   <h2>{course.title}</h2>
                   <p className="catalog-description">Explore key ideas, foundational knowledge, and new perspectives in {course.title.toLowerCase()}.</p>
+                  <div className="course-outline-actions">
+                    <button className="course-outline-action" type="button" onClick={() => setSelectedOutline({ course, type: "course" })}>
+                      <span className="course-outline-action-icon" aria-hidden="true">▤</span>
+                      <span><strong>Course Outline</strong><small>Topics &amp; outcomes</small></span>
+                      <span className="course-outline-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button className="course-outline-action" type="button" onClick={() => setSelectedOutline({ course, type: "teaching" })}>
+                      <span className="course-outline-action-icon" aria-hidden="true">◷</span>
+                      <span><strong>Teaching Outline</strong><small>Weekly lesson plan</small></span>
+                      <span className="course-outline-arrow" aria-hidden="true">↗</span>
+                    </button>
+                  </div>
                   <div className="catalog-card-footer journal-course-footer">
                     <span>EDUVANTA ACADEMIC LIBRARY</span>
                     <button
@@ -238,6 +252,13 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
             Clear filters
           </button>
         </div>
+      )}
+      {selectedOutline && (
+        <CourseOutlines
+          course={selectedOutline.course}
+          type={selectedOutline.type}
+          onClose={() => setSelectedOutline(null)}
+        />
       )}
       {selectedCourse && (
         <CourseAssistant

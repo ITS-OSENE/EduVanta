@@ -272,7 +272,7 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
         </div>
       )}
       {selectedOutline && (
-        <CourseOutlines course={selectedOutline} onClose={() => setSelectedOutline(null)} />
+        <CourseOutlines course={selectedOutline} countryCode={selectedCountry.code} countryName={selectedCountry.name} onClose={() => setSelectedOutline(null)} />
       )}
       {selectedCourse && (
         <CourseAssistant

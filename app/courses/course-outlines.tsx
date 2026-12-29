@@ -75,9 +75,9 @@ export default function CourseOutlines({ course, countryCode, countryName, onClo
         ) : (
           <section className="curriculum-not-yet">
             <span>CURRICULUM RECORD</span>
-            <h3>The level-by-level course list for this programme is being verified.</h3>
-            <p>We are replacing generic generated outlines with course titles taken from official curriculum documents. We won't invent course codes or pretend that a general topic list is your university's approved registration structure.</p>
-            <a href="https://www.nuc.edu.ng/ccmas/" target="_blank" rel="noreferrer">View NUC curriculum standards ↗</a>
+            <h3>The level-by-level course list for this programme is being verified for the selected country.</h3>
+            <p>This programme’s official national and institutional course sequence has not yet been verified in EduVanta. We will not present another country’s curriculum as if it applies here.</p>
+            {countryCode === "NG" && <a href="https://www.nuc.edu.ng/ccmas/" target="_blank" rel="noreferrer">View NUC curriculum standards ↗</a>}
           </section>
         )}
       </div>

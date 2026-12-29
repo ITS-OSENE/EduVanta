@@ -107,7 +107,7 @@ const facultyGroups: FacultyGroup[] = [
   },
   {
     name: "Health, Medicine & Veterinary Sciences",
-    label: "Health & Medicine",
+    label: "Health Sciences",
     className: "health",
     disciplines: [
       {

@@ -5,6 +5,7 @@ import {
   primaryKey,
   text,
   timestamp,
+  varchar,
 } from "drizzle-orm/pg-core";
 
 export const users = pgTable("user", {
@@ -68,9 +69,26 @@ export const verificationTokens = pgTable(
   ],
 );
 
+export const studentNotes = pgTable(
+  "student_note",
+  {
+    id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+    userId: text("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    title: varchar("title", { length: 180 }).notNull().default("Untitled note"),
+    content: text("content").notNull().default(""),
+    drawing: text("drawing").notNull().default("[]"),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+    updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+  },
+  (table) => [index("student_note_userId_updatedAt_idx").on(table.userId, table.updatedAt)],
+);
+
 export const authSchema = {
   usersTable: users,
   accountsTable: accounts,
   sessionsTable: sessions,
   verificationTokensTable: verificationTokens,
+  studentNotesTable: studentNotes,
 };

@@ -100,5 +100,28 @@
   color: #76533d;
 }
 
-.notes-modal .notes-drawing-surface{height:300px;min-height:260px}
-.notes-modal .notes-drawing-canvas{min-height:0}
+.notes-modal .notes-drawing-surface{height:500px;min-height:360px;touch-action:none}
+.notes-modal .notes-drawing-canvas{height:1200px;min-height:0}
+
+
+/* Warm notebook styles for the expanded editor */
+.notes-modal .notes-rich-editor{background:#fffdf9;color:#76533d;border-color:#d9c7b1;caret-color:#76533d}
+.notes-modal .notes-rich-editor:empty:before{color:#ad947b}
+.notes-modal .notes-format-tools button,
+.notes-modal .notes-tool-buttons button,
+.notes-modal .notes-clear-button,
+.notes-modal .notes-guide-toggle{background:#fffdf9;color:#76533d;border-color:#d9c7b1}
+.notes-modal .notes-tool-buttons button.active{background:#4d2637;color:#fff;border-color:#4d2637}
+.notes-modal .notes-diagram-library{background:#f3eadc;border-color:#dfd1bd}
+.notes-modal .notes-diagram-heading strong,
+.notes-modal .notes-diagram-selects label{color:#76533d}
+.notes-modal .notes-diagram-heading span,
+.notes-modal .notes-diagram-description,
+.notes-modal .notes-drawing-hint{color:#987b63}
+.notes-modal .notes-diagram-selects select{background:#fffdf9;color:#76533d;border-color:#d9c7b1}
+.notes-modal .notes-colour-tools button.selected{outline:2px solid #4d2637;outline-offset:2px}
+.notes-modal .notes-brush-size{color:#76533d}
+@media(max-width:650px){
+ .notes-modal .notes-drawing-surface{height:440px;min-height:360px}
+ .notes-modal .notes-rich-editor{max-height:58vh;min-height:300px}
+}

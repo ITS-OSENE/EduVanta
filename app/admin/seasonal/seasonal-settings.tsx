@@ -81,7 +81,7 @@ export default function SeasonalSettings() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? "Could not save settings.");
-      setMessage("Seasonal settings saved. Website styling and the app icon will follow the active season.");
+      setMessage("Website seasonal settings saved. The app icon changes automatically by calendar.");
       window.dispatchEvent(new Event("eduvanta-seasonal-settings-updated"));
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not save settings.");
@@ -96,8 +96,8 @@ export default function SeasonalSettings() {
     <section className="seasonal-settings-card">
       <div className="seasonal-settings-heading">
         <div>
-          <span className="seasonal-admin-eyebrow">GLOBAL WEBSITE + APP ICON</span>
-          <h2>Manage the experience</h2>
+          <span className="seasonal-admin-eyebrow">WEBSITE SEASONAL STYLING</span>
+          <h2>Manage website celebrations</h2>
         </div>
         <span className={settings.enabled ? "seasonal-state seasonal-state-on" : "seasonal-state"}>
           {settings.enabled ? "Enabled" : "Off"}
@@ -105,19 +105,19 @@ export default function SeasonalSettings() {
       </div>
 
       <label className="seasonal-toggle-row">
-        <span><strong>Enable seasonal experience</strong><small>Turn seasonal styling and the seasonal app icon on, or return to normal EduVanta branding.</small></span>
+        <span><strong>Enable seasonal website styling</strong><small>Control seasonal colours and the optional greeting banner on the website. The app icon is automatic and is not controlled here.</small></span>
         <input type="checkbox" checked={settings.enabled} onChange={(event) => update("enabled", event.target.checked)} />
       </label>
 
       <div className="seasonal-form-grid">
         <label>
-          <span>Celebration</span>
+          <span>Website celebration</span>
           <select value={settings.theme} onChange={(event) => update("theme", event.target.value)}>
             {themeOptions.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
           </select>
         </label>
         <label>
-          <span>Activation</span>
+          <span>Website activation</span>
           <select value={settings.mode} onChange={(event) => update("mode", event.target.value as Settings["mode"])}>
             <option value="automatic">Automatic calendar</option>
             <option value="manual">Manual / scheduled</option>
@@ -140,20 +140,20 @@ export default function SeasonalSettings() {
       </label>
 
       <div className="seasonal-preview">
-        <span className="seasonal-admin-eyebrow">STYLE + APP ICON PREVIEW</span>
+        <span className="seasonal-admin-eyebrow">WEBSITE STYLE PREVIEW</span>
         <div className="seasonal-preview-card" data-seasonal-theme={settings.theme}>
           <strong>EduVanta.</strong>
           <span>{settings.greeting || "Knowledge shapes the future."}</span>
-          <small>{themeOptions.find(([value]) => value === settings.theme)?.[1]} app icon</small>
+          <small>{themeOptions.find(([value]) => value === settings.theme)?.[1]} website styling</small>
         </div>
-        <p>The seasonal app icon follows the active celebration. When the season ends or seasonal mode is disabled, EduVanta returns to its existing graduation-cap icon. Installed devices may refresh the icon when they next update the app manifest.</p>
+        <p>The installed app icon follows the calendar automatically. It changes for each supported celebration and returns to the normal EduVanta graduation-cap icon when the celebration period ends. No admin action is needed.</p>
       </div>
 
       {settings.mode === "automatic" && (
-        <p className="seasonal-admin-note">Automatic mode recognises New Year, Easter, Halloween and Christmas. Ramadan and Eid follow the lunar calendar, so use Manual / scheduled mode for those dates.</p>
+        <p className="seasonal-admin-note">Website automatic mode recognises New Year, Easter, Halloween and Christmas. Ramadan and Eid dates for the app icon are estimated using the Umm al-Qura lunar calendar and may differ slightly from local moon-sighting announcements.</p>
       )}
       <div className="seasonal-save-row">
-        <button type="button" onClick={save} disabled={saving}>{saving ? "Saving…" : "Save seasonal settings"}</button>
+        <button type="button" onClick={save} disabled={saving}>{saving ? "Saving…" : "Save website seasonal settings"}</button>
         {message && <p role="status">{message}</p>}
       </div>
     </section>

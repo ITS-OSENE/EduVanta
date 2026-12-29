@@ -1,6 +1,6 @@
 export type CourseFacultyLabel =
   | "STEM"
-  | "Health & Medicine"
+  | "Health Sciences"
   | "Business & Law"
   | "Social Sciences"
   | "Arts & Humanities"
@@ -115,7 +115,6 @@ const facultyGroups: FacultyGroup[] = [
         courses: [
           "Medicine and Surgery (MBBS/MBChB)",
           "Dentistry",
-          "Pharmacy",
           "Optometry",
           "Veterinary Medicine",
         ],
@@ -133,6 +132,14 @@ const facultyGroups: FacultyGroup[] = [
           "Medical Laboratory Science",
           "Nutrition and Dietetics",
           "Audiology",
+          "Dental Therapy",
+          "Dental Technology",
+          "Community Health",
+          "Health Information Management",
+          "Prosthetics and Orthotics",
+          "Environmental Health Science",
+          "Biomedical Science",
+          "Health Education",
         ],
       },
       {
@@ -145,6 +152,27 @@ const facultyGroups: FacultyGroup[] = [
           "Clinical Psychology",
           "Pharmacology",
           "Toxicology",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Pharmacy",
+    label: "Pharmacy",
+    className: "pharmacy",
+    disciplines: [
+      {
+        name: "Pharmaceutical Sciences",
+        image: "/courses/health.jpg",
+        courses: [
+          "Pharmacy",
+          "Pharmacology",
+          "Pharmaceutical Chemistry",
+          "Pharmaceutics",
+          "Clinical Pharmacy",
+          "Pharmacognosy",
+          "Pharmaceutical Microbiology",
+          "Pharmacy Administration",
         ],
       },
     ],

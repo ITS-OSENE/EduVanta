@@ -1,0 +1,24 @@
+{
+  "name": "EduVanta",
+  "short_name": "EduVanta",
+  "description": "Your academic home for learning, notes and course guides.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffaf5",
+  "theme_color": "#5b1730",
+  "icons": [
+    {
+      "src": "/graduation.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/graduation.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

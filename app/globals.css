@@ -7062,3 +7062,81 @@ h1, h2, h3 {
   .site-header .brand-mark { width: 29px; height: 29px; }
   .site-header .mobile-menu-trigger { padding: 0 12px; }
 }
+
+
+/* Minimal mobile header: student sign-in/avatar left, brand beside it, icon menu right. */
+@media(max-width:760px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: 38px minmax(0,1fr) 38px;
+    grid-template-areas: "auth brand menu";
+    align-items: center;
+    justify-content: initial;
+    gap: 10px;
+    width: calc(100% - 32px);
+    height: 68px;
+    min-height: 68px;
+    padding: 0;
+  }
+  .site-header > .header-cta,
+  .site-header > .header-profile-link {
+    grid-area: auth;
+    justify-self: start;
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+  .site-header > .header-cta {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    font-size: 0;
+  }
+  .site-header > .header-cta::before {
+    content: "↗";
+    font-size: 17px;
+    line-height: 1;
+  }
+  .site-header > .brand {
+    grid-area: brand;
+    justify-self: start;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .site-header > .mobile-menu {
+    grid-area: menu;
+    display: flex;
+    justify-self: end;
+    align-items: center;
+    margin: 0;
+  }
+  .site-header .mobile-menu-trigger {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--purple-dark);
+  }
+  .mobile-menu-icon { width: 19px; gap: 5px; }
+  .mobile-menu-icon i { width: 19px; }
+  .mobile-menu-panel {
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(310px, calc(100vw - 32px));
+  }
+}
+@media(max-width:380px) {
+  .site-header { width: calc(100% - 24px); gap: 7px; }
+  .site-header .brand { font-size: 17px; gap: 4px; }
+  .site-header .brand-mark { width: 27px; height: 27px; }
+  .site-header > .header-cta,
+  .site-header > .header-profile-link,
+  .site-header .mobile-menu-trigger { width: 35px; height: 35px; min-height: 35px; }
+}

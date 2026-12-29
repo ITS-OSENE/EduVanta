@@ -139,7 +139,7 @@ export default function MobileMenu({
             </span>
             <span aria-hidden="true">↓</span>
           </button>
-          {installMessage && <p role="status" className="px-2 text-xs leading-relaxed text-[#fff4df]">{installMessage}</p>}
+          {installMessage && <p role="status" aria-live="polite" className="mx-1 rounded-lg border border-[#e6d7c2] bg-[#fffaf5] px-3 py-3 text-xs leading-relaxed text-[#4b2834] shadow-sm">{installMessage}</p>}
           <p className="mobile-menu-footnote">Learn. Grow. Excel.</p>
         </nav>
       )}

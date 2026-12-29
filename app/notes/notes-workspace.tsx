@@ -35,6 +35,12 @@ const diagrams: Diagram[] = [
   { id: "bridge", title: "Truss bridge", faculty: "Engineering", description: "Follow the deck, supports and triangular truss structure." },
   { id: "plant-cell", title: "Plant cell", faculty: "Natural & applied sciences", description: "Trace the cell wall, membrane, nucleus and organelles." },
   { id: "floor-plan", title: "Room floor plan", faculty: "Architecture & built environment", description: "Practise a simple floor plan with rooms, doors and windows." },
+  { id: "molecule", title: "Simple molecule structure", faculty: "Natural & applied sciences", description: "Trace atoms and bonds in a simple molecular model." },
+  { id: "leaf", title: "Leaf structure", faculty: "Agriculture & environmental sciences", description: "Trace the leaf blade, midrib, veins and petiole." },
+  { id: "flower", title: "Flower anatomy", faculty: "Agriculture & environmental sciences", description: "Practise the main parts of a flower and their arrangement." },
+  { id: "building", title: "Building elevation", faculty: "Architecture & built environment", description: "Trace a simple building elevation, roofline, windows and entrance." },
+  { id: "bar-chart", title: "Bar chart", faculty: "Business & social sciences", description: "Practise drawing and labelling a simple data chart." },
+  { id: "globe", title: "Earth and equator", faculty: "Arts & humanities", description: "Trace a simplified globe, equator and meridians." },
 ];
 
 const inkColours = ["#4d2637", "#245c82", "#24734e", "#a64d34", "#7650a4", "#252525"];
@@ -206,12 +212,59 @@ function TraceDiagram({ diagramId }: { diagramId: string }) {
   );
   if (diagramId === "floor-plan") return (
     <g {...line}>
-      <rect x="130" y="230" width="740" height="700" fill="#f5e9df" strokeWidth="18" />
+      <rect x="130" y="230" width="740" height="700" rx="12" fill="#f5e9df" strokeWidth="18" />
       <path d="M520 230 V500 M520 610 V930 M130 600 H360 M470 600 H870 M360 600 V930 M360 760 H520" />
       <path d="M520 500 A110 110 0 0 1 630 610 M360 600 A110 110 0 0 1 470 710" strokeWidth="7" />
       <rect x="220" y="310" width="180" height="110" fill="#dfcfc2" strokeWidth="6" />
       <rect x="650" y="700" width="150" height="110" fill="#dfcfc2" strokeWidth="6" />
       <path d="M130 430 H130 M870 450 H870 M420 230 V230 M730 930 V930" stroke="#6a9ba6" strokeWidth="25" />
+    </g>
+  );
+  if (diagramId === "molecule") return (
+    <g {...line}>
+      <path d="M300 600 L500 420 L700 600 L500 790Z" strokeWidth="13" />
+      <circle cx="300" cy="600" r="105" fill={shade} />
+      <circle cx="500" cy="420" r="105" fill="#d9c0b4" />
+      <circle cx="700" cy="600" r="105" fill={shade} />
+      <circle cx="500" cy="790" r="105" fill="#dfc9a7" />
+    </g>
+  );
+  if (diagramId === "leaf") return (
+    <g {...line}>
+      <path d="M500 950 C180 800 150 430 500 180 C850 430 820 800 500 950Z" fill={shade} />
+      <path d="M500 950 C500 690 500 430 500 180 M500 720 L300 500 M500 610 L700 400 M500 820 L320 700 M500 790 L690 650" strokeWidth="9" />
+    </g>
+  );
+  if (diagramId === "flower") return (
+    <g {...line}>
+      <path d="M500 480 C300 380 280 180 430 190 C520 195 540 340 500 480Z M500 480 C480 250 620 120 700 230 C750 310 630 420 500 480Z M500 480 C700 400 850 520 760 630 C700 700 570 580 500 480Z M500 480 C650 680 540 850 420 790 C330 745 390 580 500 480Z M500 480 C300 600 160 490 240 380 C300 300 430 390 500 480Z" fill={shade} />
+      <circle cx="500" cy="480" r="75" fill="#dfc9a7" />
+      <path d="M500 555 V980 M500 730 C360 650 300 700 280 780 M500 820 C640 720 700 780 720 850" />
+    </g>
+  );
+  if (diagramId === "building") return (
+    <g {...line}>
+      <path d="M180 900 H820 M250 900 V400 L500 210 L750 400 V900Z" fill={shade} />
+      <path d="M250 400 H750 M500 210 V400 M350 500 H450 V650 H350Z M550 500 H650 V650 H550Z M430 900 V720 H570 V900" />
+      <path d="M210 400 L500 170 L790 400" strokeWidth="18" />
+    </g>
+  );
+  if (diagramId === "bar-chart") return (
+    <g {...line}>
+      <path d="M180 900 V250 M180 900 H870" />
+      <rect x="280" y="620" width="110" height="280" fill={shade} />
+      <rect x="470" y="450" width="110" height="450" fill="#dfc9a7" />
+      <rect x="660" y="300" width="110" height="600" fill="#d9c0b4" />
+      <path d="M240 700 H820 M240 500 H820 M240 300 H820" strokeWidth="4" strokeDasharray="12 14" />
+    </g>
+  );
+  if (diagramId === "globe") return (
+    <g {...line}>
+      <circle cx="500" cy="580" r="350" fill={shade} />
+      <ellipse cx="500" cy="580" rx="155" ry="350" />
+      <ellipse cx="500" cy="580" rx="280" ry="350" />
+      <path d="M170 580 H830 M205 420 H795 M205 740 H795" strokeWidth="7" />
+      <path d="M500 230 V930" strokeWidth="7" />
     </g>
   );
   return null;

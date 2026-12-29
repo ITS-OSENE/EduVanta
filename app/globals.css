@@ -7020,3 +7020,45 @@ h1, h2, h3 {
   .journal-catalogue .journal-course-card{margin-bottom:4px}
   .journal-catalogue .journal-course-details{padding:18px 16px}
 }
+
+
+/* Phone header: place the menu control on its own row, below the EduVanta brand. */
+@media(max-width:760px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas:
+      "brand brand"
+      "auth menu";
+    align-items: center;
+    justify-content: initial;
+    gap: 10px 12px;
+    width: calc(100% - 36px);
+    height: auto;
+    min-height: 0;
+    padding: 13px 0 12px;
+  }
+  .site-header > .brand { grid-area: brand; }
+  .site-header > .mobile-menu {
+    grid-area: menu;
+    display: flex;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+  .site-header > .header-cta,
+  .site-header > .header-profile-link {
+    grid-area: auth;
+    justify-self: start;
+  }
+  .site-header .mobile-menu-trigger {
+    min-height: 42px;
+    padding: 0 15px;
+    font-size: 13px;
+  }
+}
+@media(max-width:380px) {
+  .site-header { width: calc(100% - 24px); }
+  .site-header .brand { font-size: 18px; gap: 5px; }
+  .site-header .brand-mark { width: 29px; height: 29px; }
+  .site-header .mobile-menu-trigger { padding: 0 12px; }
+}

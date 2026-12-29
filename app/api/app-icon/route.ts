@@ -56,15 +56,17 @@ function automaticTheme(now: Date): Theme {
 
 function svg(theme: Exclude<Theme, "normal">) {
   const accents: Record<Exclude<Theme, "normal">, { color: string; detail: string }> = {
-    christmas: { color: "#c92d3b", detail: '<path d="M70 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f6d36b"/>' },
-    easter: { color: "#9b75c9", detail: '<ellipse cx="77" cy="20" rx="7" ry="9" fill="#f3d9a4"/><path d="M77 12v16" stroke="#9b75c9" stroke-width="2"/>' },
-    "new-year": { color: "#c59a35", detail: '<path d="M70 8l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#fff0a8"/>' },
-    halloween: { color: "#e87524", detail: '<path d="M76 12c-8 0-11 7-9 13 3-2 5-2 8 0 3-2 5-2 8 0 2-6-1-13-7-13z" fill="#f5b34c"/>' },
-    ramadan: { color: "#d3b45f", detail: '<path d="M76 10a10 10 0 1 0 9 15 9 9 0 0 1-9-15z" fill="#f3d98c"/><circle cx="84" cy="11" r="2" fill="#fff0b0"/>' },
-    eid: { color: "#3b9b83", detail: '<path d="M77 8l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#f2d77a"/>' },
+    christmas: { color: "#c92d3b", detail: '<path d="M438 55l12 28 28 12-28 12-12 28-12-28-28-12 28-12z" fill="#f6d36b"/>' },
+    easter: { color: "#9b75c9", detail: '<ellipse cx="438" cy="96" rx="23" ry="30" fill="#f3d9a4"/><path d="M438 66v60" stroke="#9b75c9" stroke-width="7"/>' },
+    "new-year": { color: "#c59a35", detail: '<path d="M438 55l9 30 30 9-30 9-9 30-9-30-30-9 30-9z" fill="#fff0a8"/>' },
+    halloween: { color: "#e87524", detail: '<path d="M438 66c-30 0-41 26-33 48 11-7 19-7 33 0 14-7 22-7 33 0 8-22-3-48-33-48z" fill="#f5b34c"/>' },
+    ramadan: { color: "#d3b45f", detail: '<path d="M438 62a34 34 0 1 0 31 51 31 31 0 0 1-31-51z" fill="#f3d98c"/><circle cx="467" cy="65" r="7" fill="#fff0b0"/>' },
+    eid: { color: "#3b9b83", detail: '<path d="M438 55l9 30 30 9-30 9-9 30-9-30-30-9 30-9z" fill="#f2d77a"/>' },
   };
   const accent = accents[theme];
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2688f7"/><circle cx="50" cy="50" r="35" fill="#ffffff"/><path d="M22 43L50 29l28 14-28 14z" fill="#243c63"/><path d="M34 51v13c9 7 23 7 32 0V51L50 60z" fill="#d9a441"/><path d="M77 43v17" stroke="#243c63" stroke-width="3" stroke-linecap="round"/><circle cx="77" cy="62" r="3" fill="#243c63"/><circle cx="76" cy="19" r="15" fill="${accent.color}" stroke="#fff" stroke-width="2"/>${accent.detail}</svg>`;
+  // Keep the supplied EduVanta logo as the actual app icon; seasonal artwork
+  // is a small badge layered over it rather than a replacement logo.
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512"><image href="/graduation.png" xlink:href="/graduation.png" width="512" height="512" preserveAspectRatio="xMidYMid meet"/><circle cx="438" cy="96" r="43" fill="${accent.color}" stroke="#fff" stroke-width="8"/>${accent.detail}</svg>`;
 }
 
 export async function GET() {

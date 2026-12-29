@@ -1,6 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 import { NextResponse } from "next/server";
 
+// Keep this route runtime-rendered for the seasonal manifest icon.
 export const instant = false;
 
 type Theme = "normal" | "christmas" | "easter" | "new-year" | "halloween" | "ramadan" | "eid";

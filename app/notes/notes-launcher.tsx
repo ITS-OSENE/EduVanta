@@ -75,7 +75,7 @@ export default function NotesLauncher() {
                 <a href="/login?callbackUrl=%2F">Sign in</a>
               </div>
             ) : (
-              <NotesWorkspace initialNotes={notes} />
+              <NotesWorkspace initialNotes={notes ?? []} />
             )}
           </section>
         </div>

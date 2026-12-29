@@ -17,7 +17,15 @@ type Stroke = Point[];
 function readStrokes(value: string): Stroke[] {
   try {
     const parsed: unknown = JSON.parse(value || "[]");
-    return Array.isArray(parsed) ? parsed as Stroke[] : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((stroke): stroke is Stroke =>
+      Array.isArray(stroke) && stroke.every((point) =>
+        point !== null &&
+        typeof point === "object" &&
+        Number.isFinite((point as Point).x) &&
+        Number.isFinite((point as Point).y)
+      )
+    );
   } catch {
     return [];
   }
@@ -37,6 +45,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
   const [status, setStatus] = useState("All changes saved");
   const [busy, setBusy] = useState(false);
   const activeStroke = useRef(false);
+  const activePointerId = useRef<number | null>(null);
   const canvasRef = useRef<SVGSVGElement>(null);
   const skipSave = useRef(true);
 
@@ -110,6 +119,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
 
   function pointFromEvent(event: React.PointerEvent<SVGSVGElement>): Point {
     const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return { x: 0, y: 0 };
     return {
       x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
       y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)),
@@ -118,21 +128,44 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
 
   function startDrawing(event: React.PointerEvent<SVGSVGElement>) {
     if (mode !== "draw") return;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    // Prevent touch scrolling while writing. Pointer capture is helpful when
+    // available, but some browsers reject it for SVG/touch pointers.
+    event.preventDefault();
     activeStroke.current = true;
+    activePointerId.current = event.pointerId;
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Continue drawing inside the page even when pointer capture is unsupported.
+    }
     setStrokes((current) => [...current, [pointFromEvent(event)]]);
   }
 
   function continueDrawing(event: React.PointerEvent<SVGSVGElement>) {
-    if (!activeStroke.current) return;
+    if (!activeStroke.current || activePointerId.current !== event.pointerId) return;
+    event.preventDefault();
     const point = pointFromEvent(event);
-    setStrokes((current) => current.map((stroke, index) =>
-      index === current.length - 1 ? [...stroke, point] : stroke
-    ));
+    setStrokes((current) => {
+      if (current.length === 0) return [[point]];
+      const lastStroke = current[current.length - 1];
+      const previousPoint = lastStroke[lastStroke.length - 1];
+      // Ignore extremely small pointer movements to keep drawing smooth and
+      // prevent long writing sessions from generating huge saved notes.
+      if (previousPoint && Math.hypot(point.x - previousPoint.x, point.y - previousPoint.y) < 0.001) {
+        return current;
+      }
+      return current.map((stroke, index) =>
+        index === current.length - 1 ? [...stroke, point] : stroke
+      );
+    });
   }
 
-  function stopDrawing() {
+  function stopDrawing(event?: React.PointerEvent<SVGSVGElement>) {
+    if (event && activePointerId.current !== null && event.pointerId !== activePointerId.current) return;
     activeStroke.current = false;
+    activePointerId.current = null;
   }
 
   return (
@@ -177,7 +210,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
             ) : (
               <div className="notes-drawing-panel">
                 <div className="notes-drawing-tools"><span>Use your mouse, finger or stylus to write.</span><button type="button" onClick={() => setStrokes([])}>Clear page</button></div>
-                <svg ref={canvasRef} className="notes-drawing-canvas" viewBox="0 0 1000 420" role="img" aria-label="Handwriting and drawing area" onPointerDown={startDrawing} onPointerMove={continueDrawing} onPointerUp={stopDrawing} onPointerCancel={stopDrawing} onLostPointerCapture={stopDrawing}>
+                <svg ref={canvasRef} className="notes-drawing-canvas" style={{ touchAction: "none", userSelect: "none", WebkitUserSelect: "none" }} viewBox="0 0 1000 420" role="img" aria-label="Handwriting and drawing area" onPointerDown={startDrawing} onPointerMove={continueDrawing} onPointerUp={stopDrawing} onPointerCancel={stopDrawing} onLostPointerCapture={stopDrawing}>
                   <defs><pattern id="note-lines" width="1000" height="36" patternUnits="userSpaceOnUse"><path d="M0 35.5H1000" stroke="#eadfce" strokeWidth="1" /></pattern></defs>
                   <rect width="1000" height="420" fill="#fffdf9" />
                   <rect width="1000" height="420" fill="url(#note-lines)" />

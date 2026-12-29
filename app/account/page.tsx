@@ -27,6 +27,7 @@ export default async function AccountPage() {
   if (!session?.user) redirect("/login");
 
   const displayName = session.user.name || "Student";
+  const isAdmin = session.user.email?.trim().toLowerCase() === "eduvanta03@gmail.com";
 
   return (
     <main className="login-page">
@@ -46,10 +47,10 @@ export default async function AccountPage() {
       </Link>
       <section className="login-card account-card" aria-labelledby="account-title">
         <span className="login-icon" aria-hidden="true">✓</span>
-        <p className="eyebrow">YOUR EDUVANTA ACCOUNT</p>
+        <p className="eyebrow">{isAdmin ? "EDUVANTA ADMIN ACCOUNT" : "YOUR EDUVANTA ACCOUNT"}</p>
         <h1 id="account-title">Welcome, {displayName}.</h1>
         <p className="login-message">
-          You’re signed in with Google and ready to continue learning.
+          {isAdmin ? "You’re signed in as the EduVanta administrator. Your administration tools are ready." : "You’re signed in with Google and ready to continue learning."}
         </p>
         <div className="account-profile">
           {session.user.image ? (
@@ -71,9 +72,11 @@ export default async function AccountPage() {
             <small>{session.user.email}</small>
           </span>
         </div>
-        <Link className="button button-primary" href="/courses">
-          Continue to courses
-        </Link>
+        {isAdmin ? (
+          <Link className="button button-primary" href="/admin">Open Admin Dashboard</Link>
+        ) : (
+          <Link className="button button-primary" href="/courses">Continue to courses</Link>
+        )}
         <form action={signOutOfAccount}>
           <button className="account-signout" type="submit">Sign out</button>
         </form>

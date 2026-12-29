@@ -8,7 +8,7 @@ import { signInWithGoogle } from "./actions";
 
 export const metadata: Metadata = {
   title: "Sign in | EduVanta",
-  description: "Sign in to your EduVanta student account with Google.",
+  description: "Sign in to your EduVanta account with Google.",
 };
 
 export const instant = false;
@@ -90,8 +90,8 @@ export default async function LoginPage({
         <p className="eyebrow">YOUR STUDY SPACE AWAITS</p>
         <h1 id="login-title">Welcome to EduVanta.</h1>
         <p className="login-message">
-          Sign in with Google to keep your student account and get back to
-          exploring, learning, and practicing.
+          Sign in with Google to access your EduVanta account and continue
+          learning or managing the platform.
         </p>
 
         {authError && (

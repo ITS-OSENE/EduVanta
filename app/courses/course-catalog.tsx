@@ -279,6 +279,7 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
           onClose={() => setSelectedCourse(null)}
         />
       )}
-      </>}\n    </>
+      </>}
+    </>
   );
 }

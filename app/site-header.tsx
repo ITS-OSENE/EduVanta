@@ -6,12 +6,13 @@ import { auth } from "@/auth";
 import graduation from "../graduation.png";
 
 type SiteHeaderProps = {
-  activePage: "home" | "courses" | "membership" | "practice" | "about" | "legal";
+  activePage: "home" | "courses" | "membership" | "practice" | "about" | "legal" | "notes";
 };
 
 const navigation = [
   { id: "home", label: "Home", href: "/#top", homeHref: "#top" },
   { id: "courses", label: "Course Catalogue", href: "/courses" },
+  { id: "notes", label: "My Notes", href: "/notes" },
   { id: "membership", label: "Membership", href: "/membership" },
   { id: "practice", label: "Practice & Tests", href: "/practice", homeHref: "#practice" },
   { id: "about", label: "About Us", href: "/about", homeHref: "#about-us" },

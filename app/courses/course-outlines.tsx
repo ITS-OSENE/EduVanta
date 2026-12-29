@@ -57,7 +57,8 @@ export default function CourseOutlines({ course, onClose }: { course: Course; on
                       <span className="curriculum-course-index">{String(index + 1).padStart(2, "0")}</span>
                       <div className="curriculum-course-name"><strong>{item.title}</strong>{item.code && <span>{item.code}</span>}</div>
                       {item.units !== undefined && <span className="curriculum-course-units">{item.units} {item.units === 1 ? "unit" : "units"}</span>}
-                    </article>
+                      <span className="curriculum-course-open" aria-hidden="true">↗</span>
+                    </Link>
                   ))}
                 </div>
               </section>

@@ -6814,3 +6814,6 @@ h1, h2, h3 {
 .study-guide-not-found a{color:#641e32;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.study-guide-layout{grid-template-columns:1fr;gap:25px;padding-top:25px}.study-guide-sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.study-guide-sidebar>span{grid-column:1/-1}.study-guide-sidebar a:last-child{margin-top:0;padding-top:0;border-top:0}.study-guide-shell{width:min(100% - 28px,1160px)}.study-guide-hero{padding:28px 22px}.study-guide-topic{padding:17px}.study-guide-practical{padding:18px}}
 @media(max-width:520px){.curriculum-course-link{grid-template-columns:23px minmax(0,1fr) 14px;gap:8px}.curriculum-course-link .curriculum-course-units{grid-column:2}.curriculum-course-open{grid-column:3;grid-row:1}}
+
+.curriculum-elective-tags a{padding:7px 9px;border:1px solid rgba(100,30,50,.15);border-radius:3px;color:#604d45;font-size:10px;text-decoration:none}
+.curriculum-elective-tags a:hover{border-color:#a17d42;color:#641e32;background:rgba(197,161,90,.1)}

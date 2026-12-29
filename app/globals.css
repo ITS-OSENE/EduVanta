@@ -6889,7 +6889,7 @@ h1, h2, h3 {
 .notes-writing-area{width:100%;min-height:390px;resize:vertical;border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--background);color:inherit;font:inherit;line-height:1.8;outline-color:#a77b4f}
 .notes-drawing-panel{display:grid;gap:10px}
 .notes-drawing-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.78rem;color:var(--muted-foreground)}
-.notes-drawing-surface{position:relative;width:100%;height:320px;min-height:280px;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#fffdf9;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}.notes-drawing-surface .notes-drawing-canvas{display:block;width:100%;height:100%;min-height:0;border:0;border-radius:0;pointer-events:none}
+.notes-drawing-surface{position:relative;width:100%;height:520px;min-height:360px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:12px;background:#fffdf9;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}.notes-drawing-surface .notes-drawing-canvas{display:block;width:100%;height:1200px;min-height:0;border:0;border-radius:0;pointer-events:none}
 .notes-editor-footnote{margin-top:18px;line-height:1.5}
 .notes-welcome{margin:auto;text-align:center;max-width:420px}
 .notes-welcome>span{font-size:2.5rem;color:#a77b4f}
@@ -6926,4 +6926,38 @@ h1, h2, h3 {
  .notes-modal .notes-workspace{min-height:0}
  .notes-modal .notes-editor{padding:18px 12px}
  .notes-modal .notes-writing-area{min-height:250px}
+}
+
+
+/* Expanded study notebook controls */
+.notes-rich-editor-wrap{display:grid;gap:8px}
+.notes-format-tools,.notes-tool-buttons,.notes-colour-tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.notes-format-tools button,.notes-tool-buttons button,.notes-clear-button,.notes-guide-toggle{min-width:36px;padding:8px 11px;border:1px solid #d9c7b1;border-radius:8px;background:#fffdf9;color:#76533d;cursor:pointer;font:inherit;font-size:12px}
+.notes-format-tools button:hover,.notes-tool-buttons button:hover,.notes-guide-toggle:hover{border-color:#a77b4f;background:#f5ecdf}
+.notes-rich-editor{width:100%;min-height:390px;max-height:65vh;overflow-y:auto;padding:18px;border:1px solid #d9c7b1;border-radius:14px;background:#fffdf9;color:#76533d;font:inherit;font-size:14px;line-height:1.85;outline-color:#a77b4f;white-space:normal;overflow-wrap:anywhere}
+.notes-rich-editor:empty:before{content:attr(data-placeholder);color:#ad947b;pointer-events:none}
+.notes-rich-editor p{margin:0 0 .7em}
+.notes-diagram-library{display:grid;gap:10px;padding:14px;border:1px solid #dfd1bd;border-radius:12px;background:#f5ecdf}
+.notes-diagram-heading{display:grid;gap:4px}
+.notes-diagram-heading strong{color:#76533d;font-size:13px}
+.notes-diagram-heading span,.notes-diagram-description,.notes-drawing-hint{color:#987b63;font-size:11px;line-height:1.6}
+.notes-diagram-selects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notes-diagram-selects label{display:grid;gap:5px;color:#76533d;font-size:10px;font-weight:700}
+.notes-diagram-selects select{width:100%;min-width:0;padding:10px;border:1px solid #d9c7b1;border-radius:8px;background:#fffdf9;color:#76533d;font:inherit;font-size:11px}
+.notes-diagram-description,.notes-drawing-hint{margin:0}
+.notes-guide-toggle{justify-self:start}
+.notes-drawing-toolbar{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px;padding:10px 0}
+.notes-tool-buttons button.active{background:#4d2637;border-color:#4d2637;color:#fff}
+.notes-colour-tools button{width:23px;height:23px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #cbbba8;cursor:pointer}
+.notes-colour-tools button.selected{box-shadow:0 0 0 2px #4d2637}
+.notes-brush-size{display:flex;align-items:center;gap:7px;color:#76533d;font-size:10px;font-weight:700}
+.notes-brush-size input{width:82px;accent-color:#4d2637}
+.notes-clear-button{margin-left:auto}
+.notes-drawing-hint{margin:-2px 0 0}
+@media(max-width:650px){
+ .notes-rich-editor{min-height:300px;max-height:58vh}
+ .notes-diagram-selects{grid-template-columns:1fr}
+ .notes-drawing-toolbar{align-items:flex-start}
+ .notes-clear-button{margin-left:0}
+ .notes-drawing-surface{height:440px;min-height:360px}
 }

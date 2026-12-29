@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/auth";
 
+export const instant = false;
+
 export const metadata = {
   title: "Admin dashboard | EduVanta",
   robots: { index: false, follow: false },

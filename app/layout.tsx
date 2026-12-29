@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   applicationName: "EduVanta",
   appleWebApp: { capable: true, title: "EduVanta", statusBarStyle: "default" },
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: { icon: "/icon.svg", apple: "/graduation.png" },
   themeColor: "#5b1730",
 };
 

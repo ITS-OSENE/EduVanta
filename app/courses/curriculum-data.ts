@@ -71,7 +71,7 @@ export const programmeCurricula: Record<string, ProgrammeCurriculum> = {
         course("NSC 510","Research Project",4),
       ]},
     ],
-    electives: ["Cultural/Transcultural Nursing", "Neonatal Nursing", "Paediatric Nursing", "Orthopaedic Nursing", "Occupational Health Nursing", "Perioperative Nursing", "School Nursing", "Nephrology Nursing", "Gerontology Nursing", "Ophthalmic Nursing", "Emergency and Disaster Nursing"],
+    electives: ["Cultural Care in Nursing", "Neonatal Nursing", "Paediatric Nursing", "Orthopaedic Nursing", "Occupational Health Nursing", "Perioperative Nursing", "School Nursing", "Nephrology Nursing", "Gerontology Nursing", "Ophthalmic Nursing", "Emergency and Disaster Nursing"],
   },
   "Medical Laboratory Science": {
     award: "B.MLS.",

@@ -81,7 +81,7 @@ export default function SeasonalSettings() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? "Could not save settings.");
-      setMessage("Seasonal settings saved. The site will use the new experience when the schedule is active.");
+      setMessage("Seasonal settings saved. Website styling and the app icon will follow the active season.");
       window.dispatchEvent(new Event("eduvanta-seasonal-settings-updated"));
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not save settings.");
@@ -96,7 +96,7 @@ export default function SeasonalSettings() {
     <section className="seasonal-settings-card">
       <div className="seasonal-settings-heading">
         <div>
-          <span className="seasonal-admin-eyebrow">GLOBAL WEBSITE THEME</span>
+          <span className="seasonal-admin-eyebrow">GLOBAL WEBSITE + APP ICON</span>
           <h2>Manage the experience</h2>
         </div>
         <span className={settings.enabled ? "seasonal-state seasonal-state-on" : "seasonal-state"}>
@@ -105,7 +105,7 @@ export default function SeasonalSettings() {
       </div>
 
       <label className="seasonal-toggle-row">
-        <span><strong>Enable seasonal experience</strong><small>Turn seasonal styling on or return the site to its normal appearance.</small></span>
+        <span><strong>Enable seasonal experience</strong><small>Turn seasonal styling and the seasonal app icon on, or return to normal EduVanta branding.</small></span>
         <input type="checkbox" checked={settings.enabled} onChange={(event) => update("enabled", event.target.checked)} />
       </label>
 
@@ -140,13 +140,13 @@ export default function SeasonalSettings() {
       </label>
 
       <div className="seasonal-preview">
-        <span className="seasonal-admin-eyebrow">STYLE PREVIEW</span>
+        <span className="seasonal-admin-eyebrow">STYLE + APP ICON PREVIEW</span>
         <div className="seasonal-preview-card" data-seasonal-theme={settings.theme}>
           <strong>EduVanta.</strong>
           <span>{settings.greeting || "Knowledge shapes the future."}</span>
-          <small>{themeOptions.find(([value]) => value === settings.theme)?.[1]}</small>
+          <small>{themeOptions.find(([value]) => value === settings.theme)?.[1]} app icon</small>
         </div>
-        <p>The preview changes the page accents only. Your logo, app icon, courses and notes are not replaced.</p>
+        <p>The seasonal app icon follows the active celebration. When the season ends or seasonal mode is disabled, EduVanta returns to its existing graduation-cap icon. Installed devices may refresh the icon when they next update the app manifest.</p>
       </div>
 
       {settings.mode === "automatic" && (

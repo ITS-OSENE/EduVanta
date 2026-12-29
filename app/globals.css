@@ -6889,7 +6889,7 @@ h1, h2, h3 {
 .notes-writing-area{width:100%;min-height:390px;resize:vertical;border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--background);color:inherit;font:inherit;line-height:1.8;outline-color:#a77b4f}
 .notes-drawing-panel{display:grid;gap:10px}
 .notes-drawing-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.78rem;color:var(--muted-foreground)}
-.notes-drawing-canvas{width:100%;height:auto;min-height:280px;border:1px solid var(--border);border-radius:12px;touch-action:none;cursor:crosshair}
+.notes-drawing-surface{position:relative;width:100%;height:320px;min-height:280px;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#fffdf9;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}.notes-drawing-surface .notes-drawing-canvas{display:block;width:100%;height:100%;min-height:0;border:0;border-radius:0;pointer-events:none}
 .notes-editor-footnote{margin-top:18px;line-height:1.5}
 .notes-welcome{margin:auto;text-align:center;max-width:420px}
 .notes-welcome>span{font-size:2.5rem;color:#a77b4f}

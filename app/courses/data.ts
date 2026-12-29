@@ -1,6 +1,7 @@
 export type CourseFacultyLabel =
   | "STEM"
-  | "Health & Medicine"
+  | "Health Sciences"
+  | "Pharmacy"
   | "Business & Law"
   | "Social Sciences"
   | "Arts & Humanities"
@@ -41,6 +42,7 @@ const facultyGroups: FacultyGroup[] = [
         image: "/courses/stem.jpg",
         courses: [
           "Biology",
+          "Biochemistry",
           "Chemistry",
           "Physics",
           "Astronomy",
@@ -105,16 +107,15 @@ const facultyGroups: FacultyGroup[] = [
   },
   {
     name: "Health, Medicine & Veterinary Sciences",
-    label: "Health & Medicine",
+    label: "Health Sciences",
     className: "health",
     disciplines: [
       {
         name: "Clinical & Medical",
         image: "/courses/health.jpg",
         courses: [
-          "Medicine (MBBS/MD)",
+          "Medicine and Surgery (MBBS/MBChB)",
           "Dentistry",
-          "Pharmacy",
           "Optometry",
           "Veterinary Medicine",
         ],
@@ -123,7 +124,7 @@ const facultyGroups: FacultyGroup[] = [
         name: "Nursing & Allied Health",
         image: "/courses/nursing.jpg",
         courses: [
-          "Nursing",
+          "Nursing Science",
           "Midwifery",
           "Physiotherapy",
           "Occupational Therapy",
@@ -132,6 +133,14 @@ const facultyGroups: FacultyGroup[] = [
           "Medical Laboratory Science",
           "Nutrition and Dietetics",
           "Audiology",
+          "Dental Therapy",
+          "Dental Technology",
+          "Community Health",
+          "Health Information Management",
+          "Prosthetics and Orthotics",
+          "Environmental Health Science",
+          "Biomedical Science",
+          "Health Education",
         ],
       },
       {
@@ -144,6 +153,27 @@ const facultyGroups: FacultyGroup[] = [
           "Clinical Psychology",
           "Pharmacology",
           "Toxicology",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Pharmacy",
+    label: "Pharmacy",
+    className: "pharmacy",
+    disciplines: [
+      {
+        name: "Pharmaceutical Sciences",
+        image: "/courses/health.jpg",
+        courses: [
+          "Pharmacy",
+          "Pharmacology",
+          "Pharmaceutical Chemistry",
+          "Pharmaceutics",
+          "Clinical Pharmacy",
+          "Pharmacognosy",
+          "Pharmaceutical Microbiology",
+          "Pharmacy Administration",
         ],
       },
     ],

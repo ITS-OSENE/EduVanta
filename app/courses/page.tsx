@@ -34,8 +34,7 @@ export default function CoursesPage() {
           <div className="journal-hero-foot"><span>AN OPEN DOOR TO NEW IDEAS</span><span>01 — 07 / ACADEMIC FACULTIES</span></div>
         </section>
         <section className="journal-collection section-wrap" id="course-collection" aria-labelledby="catalog-title">
-          <div className="journal-section-heading"><div><p className="journal-kicker"><span /> THE COURSE DIRECTORY</p><h2 id="catalog-title">A world of subjects.<br /><em>One place to begin.</em></h2></div><div className="journal-section-aside"><b>01 / THE COLLECTION</b><p>Browse {courseCatalog.length} university-level courses, arranged across {courseFaculties.length} academic faculties. Search by subject or explore an area that sparks your interest.</p></div></div>
-          <div className="journal-faculty-index"><span>THE FACULTIES</span><div>{courseFaculties.map((faculty, index) => <span key={faculty.label}><b>0{index + 1}</b>{faculty.label}</span>)}</div></div>
+          <div className="journal-section-heading"><div><p className="journal-kicker"><span /> THE COURSE DIRECTORY</p><h2 id="catalog-title">A world of subjects.<br /><em>One place to begin.</em></h2></div><div className="journal-section-aside"><b>01 / THE COLLECTION</b><p>Choose a continent and country first, then explore the faculties and programmes available within that curriculum system.</p></div></div>
           <CourseCatalog courses={courseCatalog} />
           <div className="journal-endnote"><span>KEEP FOLLOWING YOUR CURIOSITY.</span><Link href="/practice">ENTER THE STUDY ROOM <b aria-hidden="true">↗</b></Link></div>
         </section>

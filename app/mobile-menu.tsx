@@ -28,10 +28,9 @@ export default function MobileMenu({
   const [isInstalled, setIsInstalled] = useState(false);
 
   useEffect(() => {
-    setIsInstalled(
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (window.navigator as Navigator & { standalone?: boolean }).standalone === true
-    );
+    const standalone = window.matchMedia("(display-mode: standalone)").matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+    setIsInstalled(standalone);
 
     const onBeforeInstall = (event: Event) => {
       event.preventDefault();
@@ -47,7 +46,7 @@ export default function MobileMenu({
     window.addEventListener("appinstalled", onInstalled);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {
-        // EduVanta remains usable if service-worker registration is unavailable.
+        // Installation guidance remains available if service-worker registration fails.
       });
     }
 
@@ -62,24 +61,39 @@ export default function MobileMenu({
       setInstallMessage("EduVanta is already installed on this phone.");
       return;
     }
+
     if (installPrompt) {
-      await installPrompt.prompt();
-      const choice = await installPrompt.userChoice;
-      setInstallMessage(
-        choice.outcome === "accepted"
-          ? "Follow your phone's prompt to finish installing EduVanta."
-          : "Installation was cancelled. You can try again whenever you are ready."
-      );
-      setInstallPrompt(null);
+      try {
+        await installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        setInstallMessage(
+          choice.outcome === "accepted"
+            ? "Follow your phone's confirmation to finish installing EduVanta."
+            : "Installation was cancelled. You can try again from this menu."
+        );
+      } catch {
+        setInstallMessage("Use your browser's menu and choose Install app or Add to Home Screen.");
+      } finally {
+        setInstallPrompt(null);
+      }
       return;
     }
 
-    const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    setInstallMessage(
-      isAppleMobile
-        ? 'On your iPhone or iPad, open this site in Safari, tap Share, then choose "Add to Home Screen".'
-        : 'If your phone does not show an install prompt, open EduVanta in Chrome, tap the three dots, then choose "Install app" or "Add to Home screen".'
-    );
+    const agent = navigator.userAgent;
+    const isIOS = /iPhone|iPad|iPod/i.test(agent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isSamsungBrowser = /SamsungBrowser/i.test(agent);
+    const isAndroid = /Android/i.test(agent);
+
+    if (isIOS) {
+      setInstallMessage("On this iPhone or iPad: tap the Share icon in your browser, choose Add to Home Screen, then tap Add. If you are using Chrome, open the Share menu first.");
+    } else if (isSamsungBrowser) {
+      setInstallMessage("In Samsung Internet, tap the Menu (☰) button, choose Add page to, then select Home screen.");
+    } else if (isAndroid) {
+      setInstallMessage("In Chrome, tap ⋮ at the top-right and choose Install app. If that is not shown, choose Add to Home screen. In another Android browser, open its menu and look for Install or Add to Home screen.");
+    } else {
+      setInstallMessage("Open your browser's menu and choose Install app or Add to Home Screen, if your browser offers it.");
+    }
   }
 
   return (
@@ -97,7 +111,6 @@ export default function MobileMenu({
           <i />
           <i />
         </span>
-        <span>{open ? "Close" : "Menu"}</span>
       </button>
       {open && (
         <nav id="mobile-navigation-panel" className="mobile-menu-panel" aria-label="Mobile navigation">

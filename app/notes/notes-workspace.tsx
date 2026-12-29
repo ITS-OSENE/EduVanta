@@ -46,7 +46,6 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
   const [busy, setBusy] = useState(false);
   const activeStroke = useRef(false);
   const activePointerId = useRef<number | null>(null);
-  const canvasRef = useRef<SVGSVGElement>(null);
   const skipSave = useRef(true);
 
   const selectedNote = notes.find((note) => note.id === selectedId) ?? null;
@@ -117,7 +116,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
     }
   }
 
-  function pointFromEvent(event: React.PointerEvent<SVGSVGElement>): Point {
+  function pointFromEvent(event: React.PointerEvent<HTMLDivElement>): Point {
     const rect = event.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return { x: 0, y: 0 };
     return {
@@ -126,7 +125,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
     };
   }
 
-  function startDrawing(event: React.PointerEvent<SVGSVGElement>) {
+  function startDrawing(event: React.PointerEvent<HTMLDivElement>) {
     if (mode !== "draw") return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
 
@@ -143,7 +142,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
     setStrokes((current) => [...current, [pointFromEvent(event)]]);
   }
 
-  function continueDrawing(event: React.PointerEvent<SVGSVGElement>) {
+  function continueDrawing(event: React.PointerEvent<HTMLDivElement>) {
     if (!activeStroke.current || activePointerId.current !== event.pointerId) return;
     event.preventDefault();
     const point = pointFromEvent(event);
@@ -162,7 +161,7 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
     });
   }
 
-  function stopDrawing(event?: React.PointerEvent<SVGSVGElement>) {
+  function stopDrawing(event?: React.PointerEvent<HTMLDivElement>) {
     if (event && activePointerId.current !== null && event.pointerId !== activePointerId.current) return;
     activeStroke.current = false;
     activePointerId.current = null;
@@ -210,12 +209,29 @@ export default function NotesWorkspace({ initialNotes }: { initialNotes: Note[] 
             ) : (
               <div className="notes-drawing-panel">
                 <div className="notes-drawing-tools"><span>Use your mouse, finger or stylus to write.</span><button type="button" onClick={() => setStrokes([])}>Clear page</button></div>
-                <svg ref={canvasRef} className="notes-drawing-canvas" style={{ touchAction: "none", userSelect: "none", WebkitUserSelect: "none" }} viewBox="0 0 1000 420" role="img" aria-label="Handwriting and drawing area" onPointerDown={startDrawing} onPointerMove={continueDrawing} onPointerUp={stopDrawing} onPointerCancel={stopDrawing} onLostPointerCapture={stopDrawing}>
-                  <defs><pattern id="note-lines" width="1000" height="36" patternUnits="userSpaceOnUse"><path d="M0 35.5H1000" stroke="#eadfce" strokeWidth="1" /></pattern></defs>
-                  <rect width="1000" height="420" fill="#fffdf9" />
-                  <rect width="1000" height="420" fill="url(#note-lines)" />
-                  {strokes.map((stroke, index) => <path key={index} d={strokePath(stroke)} fill="none" stroke="#4d2637" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />)}
-                </svg>
+                <div
+                  className="notes-drawing-surface"
+                  role="application"
+                  aria-label="Handwriting and drawing area"
+                  onPointerDown={startDrawing}
+                  onPointerMove={continueDrawing}
+                  onPointerUp={stopDrawing}
+                  onPointerCancel={stopDrawing}
+                  onLostPointerCapture={stopDrawing}
+                >
+                  <svg
+                    className="notes-drawing-canvas"
+                    viewBox="0 0 1000 420"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    style={{ pointerEvents: "none" }}
+                  >
+                    <defs><pattern id="note-lines" width="1000" height="36" patternUnits="userSpaceOnUse"><path d="M0 35.5H1000" stroke="#eadfce" strokeWidth="1" /></pattern></defs>
+                    <rect width="1000" height="420" fill="#fffdf9" />
+                    <rect width="1000" height="420" fill="url(#note-lines)" />
+                    {strokes.map((stroke, index) => <path key={index} d={strokePath(stroke)} fill="none" stroke="#4d2637" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />)}
+                  </svg>
+                </div>
               </div>
             )}
             <p className="notes-editor-footnote">Your changes are saved to your account automatically. You can return to this notebook from any page.</p>

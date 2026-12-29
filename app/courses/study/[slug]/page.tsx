@@ -12,11 +12,19 @@ const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-
 export default function CourseStudyPage() {
   const params = useParams<{ slug: string }>();
   const search = useSearchParams();
-  const course = courseCatalog.find((item) => slugify(item.title) === params.slug);
+  const matchedCourse = courseCatalog.find((item) => slugify(item.title) === params.slug);
+  const programmeName = search.get("programme") ?? "";
+  const programme = courseCatalog.find((item) => item.title === programmeName);
+  const titleFromSlug = params.slug.split("-").map((part) => part ? part[0].toUpperCase() + part.slice(1) : "").join(" ");
+  const course = matchedCourse ?? {
+    id: params.slug, title: titleFromSlug, faculty: programme?.faculty ?? "Health, Medicine & Veterinary Sciences",
+    facultyLabel: programme?.facultyLabel ?? "Health & Medicine", discipline: programme?.discipline ?? "Nursing & Allied Health",
+    className: programme?.className ?? "health", image: programme?.image ?? "/courses/nursing.jpg",
+  };
   const level = search.get("level") ?? "100";
-  const guide = course ? getStudyGuide(course.title, course.facultyLabel, course.discipline) : null;
+  const guide = getStudyGuide(course.title, course.facultyLabel, course.discipline);
 
-  if (!course || !guide) {
+  if (!guide) {
     return (
       <>
         <SiteHeader activePage="courses" />

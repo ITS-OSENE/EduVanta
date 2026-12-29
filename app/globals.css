@@ -6694,3 +6694,35 @@ h1, h2, h3 {
 .legal-document a{color:#641e32;text-decoration:underline;text-decoration-color:#c5a15a;text-underline-offset:3px}
 .legal-document strong{color:#641e32}
 @media(max-width:650px){.legal-page{width:calc(100% - 34px);padding-top:48px;padding-bottom:58px}.legal-hero h1{font-size:clamp(42px,12vw,60px);letter-spacing:-1.8px}.legal-intro{font-size:12px}.legal-document .legal-lead{padding:16px;font-size:15px}.legal-document h2{font-size:21px}.legal-document p,.legal-document li{font-size:11px}}
+
+
+/* Course and teaching outlines */
+.course-outline-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 12px}
+.course-outline-action{display:flex;align-items:center;gap:10px;min-width:0;padding:12px 11px;text-align:left;border:1px solid rgba(100,30,50,.17);border-radius:9px;background:#fbf8f2;color:#292323;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.course-outline-action:hover{border-color:#c5a15a;background:#fffdf8;transform:translateY(-1px)}
+.course-outline-action-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:7px;background:#641e32;color:#f5efe3;font-size:17px}
+.course-outline-action strong,.course-outline-action small{display:block}
+.course-outline-action strong{font-family:Georgia,serif;font-size:12px;line-height:1.35}
+.course-outline-action small{margin-top:3px;color:#786d68;font-size:10px}
+.course-outline-arrow{margin-left:auto;color:#9b7941;font-size:15px}
+.course-outline-dialog{width:min(760px,calc(100% - 28px));max-width:760px;max-height:min(88vh,900px);padding:0;border:1px solid rgba(197,161,90,.45);border-radius:13px;background:#f5efe3;color:#292323;box-shadow:0 24px 90px rgba(24,12,16,.35)}
+.course-outline-dialog::backdrop{background:rgba(26,15,19,.68);backdrop-filter:blur(4px)}
+.course-outline-panel{padding:clamp(20px,4vw,38px)}
+.course-outline-topline{display:flex;align-items:center;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid rgba(100,30,50,.2);font-size:10px;letter-spacing:.15em;color:#806b5a}
+.course-outline-close{width:34px;height:34px;border:1px solid rgba(100,30,50,.2);border-radius:50%;background:transparent;color:#641e32;font-size:24px;cursor:pointer}
+.course-outline-kicker{margin:25px 0 8px;color:#9b7941;font-size:10px;font-weight:700;letter-spacing:.16em}
+.course-outline-panel h2{margin:0;color:#641e32;font-family:Georgia,serif;font-size:clamp(27px,5vw,42px);line-height:1.1}
+.course-outline-intro{max-width:610px;color:#665b56;font-size:14px;line-height:1.7}
+.course-outline-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.course-outline-meta span{padding:7px 10px;border:1px solid rgba(100,30,50,.16);border-radius:30px;color:#6f554c;font-size:10px}
+.course-outline-content{max-height:48vh;overflow:auto;padding-right:8px}
+.course-outline-overview,.course-outline-unit{padding:18px 0;border-top:1px solid rgba(100,30,50,.16)}
+.course-outline-overview h3,.course-outline-unit h3{margin:0 0 9px;color:#641e32;font-family:Georgia,serif;font-size:19px}
+.course-outline-overview h3:not(:first-child){margin-top:20px}
+.course-outline-overview p,.course-outline-unit p{color:#5f5651;font-size:13px;line-height:1.7}
+.course-outline-overview ul,.course-outline-unit ul{padding-left:20px;color:#514943;font-size:13px;line-height:1.8}
+.course-outline-unit>span{display:block;margin-bottom:7px;color:#a17d42;font-size:10px;font-weight:700;letter-spacing:.14em}
+.course-outline-unit h4{margin:17px 0 5px;color:#641e32;font-size:12px}
+.course-outline-unit .teaching-focus{font-size:12px}
+.course-outline-disclaimer{margin:18px 0 0;padding-top:13px;border-top:1px solid rgba(100,30,50,.2);color:#776b63;font-size:11px;line-height:1.6}
+@media(max-width:520px){.course-outline-actions{grid-template-columns:1fr}.course-outline-action{padding:11px}.course-outline-content{max-height:52vh}.course-outline-panel{padding:18px}}
